@@ -1,0 +1,6 @@
+{
+  "name": "Pink street, title stays",
+  "note": "The same street, but the title and buttons stay put while it scrolls between them.",
+  "from": "street-app",
+  "app": true
+}

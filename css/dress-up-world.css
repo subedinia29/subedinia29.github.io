@@ -1,0 +1,368 @@
+/* =====================================================================
+   Dress Up World UI style ("Boutique Rack" theme), packaged for reuse.
+   Values are copied from the game (src/css/styles.css + world.html).
+   A French boiserie dressing room: rose walls, gold frames, cream die-cut
+   "sticker" edges, pastel pills and gold-framed glitter-circle buttons.
+
+   Use: link this file (or paste it into a <style>), plus the fonts:
+   <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+   (or the bundled files in fonts/, see fonts/fonts.css)
+   ===================================================================== */
+
+/* ============ 1. tokens ============ */
+:root {
+  /* text */
+  --duw-ink:        #5a3346;   /* deep mauve: all body text, icons */
+  --duw-ink-dim:    #7a5566;   /* secondary / italic notes */
+  --duw-ink-dark:   #3e2230;   /* rare, strongest contrast */
+
+  /* surfaces */
+  --duw-cream:      #fffdf7;   /* sticker edges (borders around pills, buttons) */
+  --duw-paper:      #fbf1df;   /* panels, dialogs, toasts, hint pills */
+  --duw-panel:      #fffaf5;   /* lighter pop-up card */
+  --duw-wall-top:   #f2cdd3;   /* page background gradient, top */
+  --duw-wall:       #edbfc7;   /* page background gradient, bottom (rose boiserie) */
+  --duw-molding:    #f8e9d6;   /* rails / crown molding bands */
+  --duw-blush:      #f6e0e6;   /* soft pink fill */
+
+  /* gold */
+  --duw-gilt:       #c9a46a;   /* thin trim lines */
+  --duw-gold:       #c99a48;   /* frames, button rings */
+  --duw-gold-hi:    #f1d796;   /* gold highlight, stars */
+  --duw-gold-deep:  #a77a2e;   /* script titles, gold outlines */
+  --duw-gold-shadow:#7a5320;   /* title drop shadow */
+
+  /* pinks */
+  --duw-rose:       #b5486e;   /* strong action / danger / selected */
+  --duw-pink:       #e88fb2;   /* primary pill, active tab */
+  --duw-rose-soft:  #f6c5d6;   /* pastel pink fill */
+  --duw-plaque:     #f4c6d4;   /* cartouche plaque fill */
+
+  /* pastel pill fills (cycle these on rows of pills/tabs) */
+  --duw-mint:       #cdebdf;
+  --duw-pinkpill:   #f6c5d6;
+  --duw-lilac:      #dccbf0;
+  --duw-butter:     #f7e7a9;
+  --duw-sky:        #cfe6f4;
+
+  /* glitter-button gradients (base -> deep) */
+  --duw-g-lilac:  #f4ecfd, #cdb8ee;
+  --duw-g-mint:   #eefbf6, #b9e3d3;
+  --duw-g-rose:   #efa3c0, #b5486e;
+  --duw-g-gold:   #fff4d6, #efcb78;
+  --duw-g-pink:   #fdeef3, #f2bcd0;
+
+  /* type */
+  --duw-font-script: "Pinyon Script", "Snell Roundhand", "Apple Chancery", cursive;
+  --duw-font-body:   "IM Fell English", Georgia, "Times New Roman", serif;
+
+  /* shape + depth */
+  --duw-radius-pill: 999px;
+  --duw-radius-card: 22px;
+  --duw-radius-frame: 8px;    /* gold-framed boxes are only slightly rounded */
+  --duw-shadow:      0 3px 6px rgba(90, 51, 70, .28);       /* "sticker-soft" */
+  --duw-shadow-lift: 0 14px 30px rgba(90, 51, 70, .3);
+  --duw-shadow-deep: 0 24px 60px rgba(94, 58, 68, .3);
+  --duw-veil:        rgba(94, 58, 68, .35);                  /* behind dialogs */
+  --duw-sticker: drop-shadow(3px 0 0 var(--duw-cream)) drop-shadow(-3px 0 0 var(--duw-cream))
+                 drop-shadow(0 3px 0 var(--duw-cream)) drop-shadow(0 -3px 0 var(--duw-cream));
+
+  /* spacing scale used across the game */
+  --duw-s1: 4px; --duw-s2: 8px; --duw-s3: 12px; --duw-s4: 16px; --duw-s5: 22px; --duw-s6: 30px;
+}
+
+/* ============ 2. page base ============ */
+.duw {
+  font: 16px/1.4 var(--duw-font-body);
+  color: var(--duw-ink);
+  background: linear-gradient(180deg, var(--duw-wall-top) 0%, var(--duw-wall) 60%);
+}
+.duw *, .duw *::before, .duw *::after { box-sizing: border-box; }
+
+/* optional watercolor-paper grain (needs assets/paper.jpg next to the page) */
+.duw-paper-grain::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 45;
+  background: url(assets/paper.jpg) center / cover no-repeat;
+  mix-blend-mode: multiply; opacity: .85;
+}
+
+/* ============ 3. type ============ */
+.duw-title {               /* gold script heading */
+  margin: 0;
+  font-family: var(--duw-font-script);
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 1.1;
+  color: var(--duw-gold-deep);
+  text-shadow: 0 1px 0 #fff3cf, 1px 2px 0 var(--duw-gold-shadow);
+}
+.duw-title-sm { font-size: 40px; }
+.duw-note { margin: 0; font-size: 18px; font-style: italic; color: var(--duw-ink-dim); }
+.duw-label { font-style: italic; font-size: 15px; color: var(--duw-ink-dim); }
+
+/* ============ 4. sticker pills (main button style) ============ */
+.duw-pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 46px; padding: 0 22px;
+  font: 19px var(--duw-font-body);
+  color: var(--duw-ink);
+  text-decoration: none;
+  background: var(--duw-paper);
+  border: 4px solid var(--duw-cream);
+  border-radius: var(--duw-radius-pill);
+  box-shadow: var(--duw-shadow);
+  transform: rotate(var(--tilt, -1.5deg));
+  cursor: pointer;
+  transition: transform .14s, filter .16s;
+}
+.duw-pill:hover  { transform: rotate(0deg) scale(1.04); }
+.duw-pill:active { transform: scale(.97); }
+.duw-pill:disabled { opacity: .55; cursor: default; transform: none; }
+.duw-pill:focus-visible { outline: 2px solid #7a3e4b; outline-offset: 2px; }
+.duw-pill.mint  { background: var(--duw-mint); }
+.duw-pill.lilac { background: var(--duw-lilac); --tilt: 1.5deg; }
+.duw-pill.butter{ background: var(--duw-butter); }
+.duw-pill.sky   { background: var(--duw-sky); --tilt: 1.5deg; }
+.duw-pill.pink  { background: var(--duw-rose-soft); --tilt: 1.5deg; }
+.duw-pill.rose  { background: var(--duw-pink); color: #fff; }       /* primary */
+.duw-pill.danger{ background: var(--duw-rose); color: #fff; }
+.duw-pill.flat  { --tilt: 0deg; }
+.duw-pill.sm    { min-height: 34px; padding: 0 14px; font-size: 15px; border-width: 3px; }
+
+/* the "key" bubble inside a primary pill (e.g. a letter or icon on the left) */
+.duw-pill .duw-key {
+  width: 32px; height: 32px; margin-left: -14px; flex-shrink: 0; border-radius: 50%;
+  background: var(--duw-cream); color: var(--duw-rose);
+  display: flex; align-items: center; justify-content: center; font-size: 17px;
+}
+
+/* ============ 5. glitter-circle buttons (hero / main actions) ============ */
+.duw-sparkle {
+  --size: 96px;
+  --base: #f4ecfd; --deep: #cdb8ee;
+  --tilt: 0deg;
+  position: relative; flex: none;
+  width: var(--size); height: var(--size); padding: 0;
+  border-radius: 50%;
+  border: 5px solid var(--duw-gold);
+  outline: 3px dotted var(--duw-gold);
+  outline-offset: 4px;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, .85) 1px, transparent 1.5px) 0 0 / 7px 7px,
+    radial-gradient(circle, rgba(255, 226, 150, .9) 1px, transparent 1.6px) 3px 4px / 11px 11px,
+    radial-gradient(circle at 35% 28%, var(--base) 0%, var(--deep) 78%);
+  box-shadow:
+    inset 0 0 0 3px var(--duw-gold-hi),
+    inset 0 -6px 12px rgba(90, 51, 70, .18),
+    0 0 0 2px var(--duw-gold-hi),
+    0 6px 12px rgba(90, 51, 70, .3);
+  color: var(--duw-ink);
+  font-family: var(--duw-font-body);
+  font-size: calc(var(--size) * .15);
+  line-height: 1.05;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  cursor: pointer;
+  transform: rotate(var(--tilt));
+  transition: transform .16s ease, filter .16s ease;
+}
+.duw-sparkle:hover  { transform: rotate(calc(var(--tilt) + 4deg)) scale(1.05); filter: brightness(1.04); }
+.duw-sparkle:active { transform: rotate(var(--tilt)) scale(.96); }
+.duw-sparkle:focus-visible { outline: 3px solid #7a3e4b; outline-offset: 5px; }
+.duw-sparkle:disabled { opacity: .45; cursor: default; }
+.duw-sparkle .ico { width: calc(var(--size) * .24); height: calc(var(--size) * .24); flex: none; }
+/* little gold four-point star on the top-right rim */
+.duw-sparkle::after {
+  content: ""; position: absolute; right: -10%; top: -7%; width: 22%; height: 22%; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z' fill='%23f1d796' stroke='%23a77a2e' stroke-width='1.2'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.duw-sparkle.white-star::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z' fill='%23ffffff' stroke='%23a77a2e' stroke-width='1.2'/%3E%3C/svg%3E");
+}
+/* optional gold crown on top of the main button */
+.duw-sparkle .duw-crown { position: absolute; left: 50%; top: -33%; width: 46%; transform: translateX(-50%); pointer-events: none; }
+
+.duw-sparkle.lilac { --base: #f4ecfd; --deep: #cdb8ee; --tilt: 3deg; }
+.duw-sparkle.mint  { --base: #eefbf6; --deep: #b9e3d3; --tilt: -3deg; }
+.duw-sparkle.rose  { --base: #efa3c0; --deep: #b5486e; --tilt: -2deg; color: #fff; }
+.duw-sparkle.gold  { --base: #fff4d6; --deep: #efcb78; --tilt: 3deg; }
+.duw-sparkle.pink  { --base: #fdeef3; --deep: #f2bcd0; --tilt: 3deg; }
+.duw-sparkle.off   { --base: #f6f0e8; --deep: #dcd2c6; }   /* toggled-off state */
+.duw-sparkle.xs { --size: 56px; border-width: 4px; outline-offset: 3px; }
+.duw-sparkle.sm { --size: 80px; }
+.duw-sparkle.lg { --size: 120px; font-size: calc(var(--size) * .17); }
+.duw-sparkle.xl { --size: 168px; font-size: calc(var(--size) * .2); }
+
+/* ============ 6. tabs (tilted pastel pills in a row) ============ */
+.duw-tabs { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+.duw-tab {
+  height: 40px; padding: 0 14px;
+  border: 4px solid var(--duw-cream);
+  border-radius: 22px;
+  background: var(--tab-bg, var(--duw-rose-soft));
+  color: var(--duw-ink);
+  font: 17px var(--duw-font-body);
+  box-shadow: var(--duw-shadow);
+  transform: rotate(var(--tab-tilt, -2deg));
+  cursor: pointer;
+  transition: transform .14s;
+}
+.duw-tab:nth-child(5n+1) { --tab-bg: #cdebdf; }
+.duw-tab:nth-child(5n+2) { --tab-bg: #f6c5d6; --tab-tilt: 2deg; }
+.duw-tab:nth-child(5n+3) { --tab-bg: #dccbf0; }
+.duw-tab:nth-child(5n+4) { --tab-bg: #f7e7a9; --tab-tilt: 2deg; }
+.duw-tab:nth-child(5n+5) { --tab-bg: #cfe6f4; }
+.duw-tab:hover { transform: rotate(0deg) scale(1.05); }
+.duw-tab.active, .duw-tab[aria-selected="true"] { height: 46px; font-size: 19px; background: var(--duw-pink); }
+
+/* ============ 7. gold-framed box (dialogs, menus, panels) ============ */
+.duw-frame {
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  padding: 22px 30px;
+  background: var(--duw-paper);
+  border: 2px solid var(--duw-gold);
+  border-radius: var(--duw-radius-frame);
+  text-align: center;
+  /* the double gold frame: a 6px paper gap, then a 1px gold line */
+  box-shadow: 0 0 0 6px var(--duw-paper), 0 0 0 7px var(--duw-gold), var(--duw-shadow-deep);
+}
+.duw-frame.left { align-items: stretch; text-align: left; }
+.duw-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+.duw-veil {               /* full-screen backdrop behind a dialog */
+  position: fixed; inset: 0; z-index: 60;
+  display: grid; place-items: center;
+  background: var(--duw-veil);
+  backdrop-filter: blur(3px);
+  animation: duw-fade .16s ease-out;
+}
+.duw-dialog { width: min(92vw, 390px); padding: 26px 26px 22px; animation: duw-pop .18s ease-out; }
+
+/* ============ 8. sticker card (lighter pop-up panel) ============ */
+.duw-card {
+  background: var(--duw-panel);
+  border: 4px solid var(--duw-cream);
+  border-radius: var(--duw-radius-card);
+  box-shadow: 0 0 0 1.5px var(--duw-gilt), var(--duw-shadow-lift);
+  padding: 14px 18px 16px;
+}
+/* small tilted note / empty-state sticker */
+.duw-sticker-note {
+  padding: 14px 16px;
+  background: var(--duw-paper);
+  border: 5px solid var(--duw-cream);
+  border-radius: 16px;
+  box-shadow: var(--duw-shadow);
+  font-style: italic; font-size: 18px; text-align: center;
+  transform: rotate(-2deg);
+}
+
+/* ============ 9. hint pill + toast ============ */
+.duw-hint {
+  display: inline-block; padding: 5px 16px;
+  background: var(--duw-paper); color: var(--duw-ink);
+  border: 3px solid var(--duw-cream); border-radius: 999px;
+  box-shadow: var(--duw-shadow);
+  font-style: italic; font-size: 16px; white-space: nowrap;
+}
+.duw-hint.alert { background: var(--duw-rose); color: #fff; }
+.duw-toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 70;
+  padding: 6px 20px;
+  background: var(--duw-paper); color: var(--duw-ink);
+  border: 4px solid var(--duw-cream); border-radius: 999px;
+  box-shadow: var(--duw-shadow);
+  font-style: italic; font-size: 17px;
+  animation: duw-rise .2s ease-out;
+}
+
+/* ============ 10. text input in a pill (with a send button) ============ */
+.duw-input {
+  display: flex; align-items: center; gap: 6px;
+  height: 52px; padding: 0 5px 0 18px;
+  background: var(--duw-paper);
+  border: 4px solid var(--duw-cream); border-radius: 999px;
+  box-shadow: var(--duw-shadow);
+}
+.duw-input input {
+  flex: 1; min-width: 0; border: 0; background: transparent; outline: none;
+  font: italic 17px var(--duw-font-body); color: var(--duw-ink);
+}
+.duw-input input::placeholder { color: var(--duw-ink-dim); opacity: .8; }
+.duw-input button {
+  height: 38px; padding: 0 18px; border-radius: 999px;
+  border: 3px solid var(--duw-cream); background: var(--duw-rose); color: #fff;
+  font: 16px var(--duw-font-body); box-shadow: 0 2px 4px rgba(90, 51, 70, .25); cursor: pointer;
+}
+
+/* ============ 11. round icon buttons, swatches, pattern chips ============ */
+.duw-round {
+  width: 48px; aspect-ratio: 1; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 4px solid var(--duw-cream); border-radius: 50%;
+  background: var(--duw-rose-soft); color: var(--duw-ink);
+  box-shadow: var(--duw-shadow); cursor: pointer;
+  transition: transform .14s, opacity .14s;
+}
+.duw-round svg { width: 50%; height: 50%; }
+.duw-round:hover:not(:disabled) { transform: scale(1.08); }
+.duw-round:disabled { opacity: .4; cursor: default; }
+.duw-round.sm { width: 30px; border-width: 2px; font-size: 13px; }   /* close "x" */
+
+.duw-swatch {             /* color "pearl" */
+  width: 26px; height: 26px; padding: 0; border-radius: 50%;
+  border: 3px solid var(--duw-cream);
+  box-shadow: 0 0 0 1px #b99a6a, 0 2px 4px rgba(90, 51, 70, .25), inset -2px -3px 4px rgba(0, 0, 0, .12);
+  cursor: pointer; transition: transform .12s;
+}
+.duw-swatch:hover { transform: scale(1.15); }
+.duw-swatch.active { box-shadow: 0 0 0 2px var(--duw-ink), 0 2px 4px rgba(90, 51, 70, .25), inset -2px -3px 4px rgba(0, 0, 0, .12); }
+
+.duw-chip {               /* small square-ish option tile */
+  padding: 0 10px; height: 32px; border-radius: 8px;
+  border: 1px solid #d9c39a; background: #fff;
+  font: italic 13px var(--duw-font-body); color: var(--duw-ink-dim);
+  cursor: pointer; transition: border-color .14s, box-shadow .14s;
+}
+.duw-chip:hover  { border-color: var(--duw-gold); }
+.duw-chip.active { border-color: #a8606e; box-shadow: 0 0 0 1px #a8606e inset; }
+
+.duw-range { accent-color: #a8606e; }
+
+/* ============ 12. cartouche title plaque ============ */
+.duw-cartouche {
+  position: relative; aspect-ratio: 390 / 150; container-type: inline-size;
+  width: min(100%, 300px);
+}
+.duw-cartouche svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.duw-cartouche h1, .duw-cartouche .duw-cartouche-text {
+  position: absolute; left: 0; right: 0; top: 38%;
+  transform: translateX(-1.5cqw);           /* script leans right; nudge back to center */
+  margin: 0; text-align: center; white-space: nowrap;
+  font-family: var(--duw-font-script); font-weight: 400;
+  font-size: 14.5cqw; line-height: 1.1;
+  color: var(--duw-gold-deep);
+  text-shadow: 0 1px 0 #fff3cf, 1px 2px 0 var(--duw-gold-shadow);
+}
+
+/* ============ 13. room backdrop pieces (optional decor) ============ */
+.duw-molding-band { height: 22px; background: var(--duw-molding); border-top: 1px solid var(--duw-gilt); border-bottom: 2px solid var(--duw-gilt); }
+.duw-parquet {
+  background:
+    repeating-linear-gradient(45deg, rgba(140, 88, 52, .20) 0 2px, transparent 2px 42px),
+    repeating-linear-gradient(-45deg, rgba(140, 88, 52, .14) 0 2px, transparent 2px 42px),
+    linear-gradient(180deg, #d9a97c, #e4bb93);
+}
+.duw-checker-floor { background: repeating-conic-gradient(#fbf1df 0% 25%, #f2b8c9 0% 50%) 0 0 / 60px 60px; }
+.duw-heart-border { color: var(--duw-ink); letter-spacing: 9px; font-size: 15px; line-height: 1; white-space: nowrap; overflow: hidden; }
+
+/* ============ motion ============ */
+@keyframes duw-fade { from { opacity: 0 } }
+@keyframes duw-pop  { from { opacity: 0; transform: translateY(10px) scale(.97) } }
+@keyframes duw-rise { from { opacity: 0; transform: translate(-50%, 10px) } }
+@keyframes duw-twinkle { 0%, 100% { opacity: .2; transform: scale(.7) } 50% { opacity: 1; transform: scale(1) } }
+.duw-twinkle { position: absolute; pointer-events: none; animation: duw-twinkle 2.4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .duw-pill, .duw-sparkle, .duw-tab, .duw-round, .duw-swatch { transition: none; }
+  .duw-veil, .duw-dialog, .duw-toast, .duw-twinkle { animation: none; }
+}

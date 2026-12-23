@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.DS_Store
+.claude/
+
+# Pictures of design ideas, only for deciding between them
+samples/

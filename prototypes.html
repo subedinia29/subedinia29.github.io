@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototypes</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="css/dress-up-world.css">
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: var(--duw-paper); border-bottom: 2px solid var(--duw-gold); }
+  nav { display: flex; gap: 10px; flex: 1; overflow-x: auto; padding: 6px; }
+  nav .duw-pill { flex: none; }
+  nav [aria-current] { background: var(--duw-rose); color: #fff; }
+  main { flex: 1; min-height: 0; overflow: auto; }
+  #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 30px; padding: 30px; }
+  .card { color: inherit; text-decoration: none; }
+  .card:hover { filter: brightness(1.03); }
+  .card:focus-visible { outline: 3px solid var(--duw-rose); outline-offset: 4px; }
+  .view { display: block; position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; }
+  .view iframe { position: absolute; width: 1280px; height: 720px; border: 0; transform-origin: 0 0; pointer-events: none; }
+  .card b { display: block; margin-top: 10px; font-size: 21px; font-weight: 400; }
+  .card span:last-child { font-style: italic; color: var(--duw-ink-dim); }
+  #stage { display: block; margin: 0 auto; width: 100%; height: 100%; border: 0; }
+  .phone #stage { width: 375px; max-width: 100%; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body class="duw">
+<header>
+  <nav aria-label="Prototypes"></nav>
+  <button class="duw-pill lilac sm flat" id="size" type="button" hidden>Phone size</button>
+</header>
+<main></main>
+<script src="prototypes/list.js"></script>
+<script>
+  const list = window.PROTOTYPES || [], nav = document.querySelector("nav"), main = document.querySelector("main"), size = document.getElementById("size");
+  const url = (p) => "prototypes/" + p.id + "/index.html";
+  const el = (tag, props, parent) => { const n = Object.assign(document.createElement(tag), props); if (parent) parent.append(n); return n; };
+  function show() {
+    const now = list.find((p) => "#" + p.id === location.hash);
+    nav.textContent = main.textContent = "";
+    [{ id: "", name: "All" }, ...list].forEach((p) => {
+      const a = el("a", { className: "duw-pill sm flat", href: "#" + p.id, textContent: p.id ? parseInt(p.id, 10) + ". " + p.name : p.name }, nav);
+      if (p.id === (now ? now.id : "")) a.setAttribute("aria-current", "page");
+    });
+    size.hidden = !now;
+    if (now) { el("iframe", { id: "stage", src: url(now), title: now.name }, main).focus(); return; }
+    const grid = el("div", { id: "grid" }, main);
+    list.forEach((p) => {
+      const a = el("a", { className: "duw-card card", href: "#" + p.id }, grid);
+      const v = el("span", { className: "view" }, a);
+      el("iframe", { src: url(p), title: "", tabIndex: -1, loading: "lazy" }, v);
+      el("b", { textContent: parseInt(p.id, 10) + ". " + p.name }, a);
+      el("span", { textContent: p.note }, a);
+      const fit = () => { v.firstChild.style.transform = `scale(${v.clientWidth / 1280})`; };
+      new ResizeObserver(fit).observe(v);
+    });
+  }
+  size.onclick = () => { size.textContent = document.body.classList.toggle("phone") ? "Full size" : "Phone size"; };
+  addEventListener("hashchange", show);
+  show();
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+/* Bundled copies of the game's two fonts (both SIL Open Font License, free to use).
+   Use these when a page can't load Google Fonts. Paths are relative to this file. */
+@font-face { font-family: "Pinyon Script"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(PinyonScript-Regular.woff2) format("woff2"); }
+@font-face { font-family: "IM Fell English"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(IMFellEnglish-Regular.woff2) format("woff2"); }
+@font-face { font-family: "IM Fell English"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url(IMFellEnglish-Italic.woff2) format("woff2"); }

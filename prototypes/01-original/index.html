@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Portfolio</title>
+  <meta name="description" content="Walk down a little Paris street. Every building is a project you can step inside.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21C5 15 2 12 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 4-3 7-10 13Z' fill='%23e88fb2' stroke='%235a3346'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="css/dress-up-world.css">
+  <link rel="stylesheet" href="css/portfolio.css">
+</head>
+<body class="duw">
+  <main id="street" aria-label="Paris street">
+    <div id="sky"><i class="day"></i><i class="night"></i></div>
+    <div id="world"></div>
+    <div id="hud">
+      <p class="duw-hint" id="hint"></p>
+      <button class="duw-pill lilac sm" id="time" type="button"></button>
+    </div>
+  </main>
+  <section id="room" aria-labelledby="room-title" hidden></section>
+  <noscript>This street needs JavaScript to walk around.</noscript>
+  <script src="js/buildings.js"></script>
+  <script src="js/street.js"></script>
+</body>
+</html>
