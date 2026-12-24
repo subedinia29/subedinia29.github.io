@@ -214,16 +214,16 @@ function StreetPage({ route, before, onSimple, onFail }: { route: string; before
       </div>
       </section>
 
-      <section id="part-about" className="about-part" aria-labelledby="about-title">
+      <section id="part-about" className="part about-part" aria-labelledby="about-title">
         <h2 id="about-title" tabIndex={-1}>About me</h2>
         <AboutMe />
       </section>
 
       <div className="ends">
         {(["resume", "contact"] as const).map((id) => (
-          <section key={id} id={"part-" + id} aria-labelledby={id + "-title"}>
+          <section key={id} id={"part-" + id} className="part" aria-labelledby={id + "-title"}>
             <h2 id={id + "-title"} tabIndex={-1}>{pages[id].title}</h2>
-            <Words id={id} />
+            <div className="part-row"><Words id={id} /></div>
           </section>
         ))}
         <div className="spark-box"><Rose />{done && <Sparks />}</div>

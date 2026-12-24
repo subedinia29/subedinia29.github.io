@@ -227,10 +227,10 @@ export const tagline = "I design and build simple, efficient tools around the pe
 export const about = {
   intro: [
     "I'm a *computer science student* at *Ohio University*, curious to learn and intrigued by technology. I like figuring out how things work, then building something of my own with what I learned.",
-    "*Creativity and user experience* come first in my work. I believe tech should be concise and purposeful, so if a feature gets in the way, I leave it out.",
+    "*Creativity and user experience* come first in my work. I like making thoughtful applications, where every feature is there because it helps someone. Tech should be concise and purposeful, so if something gets in the way, I leave it out.",
   ],
   tech: ["C++", "Java", "JavaScript", "React.js"],
-  free: "In my free time, I make apps that cut down my everyday tasks, and I read nonfiction, especially history. I like seeing how people solved problems long before computers.",
+  free: "In my free time, I make apps that cut down my everyday tasks, and I read nonfiction. In history books, I like seeing how people solved problems long before computers. In science, I'm drawn to DNA and evolution.",
 };
 
 export const pages: Record<"resume" | "contact", Page> = {
