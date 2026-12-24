@@ -53,8 +53,8 @@ if (cmd === "new") {
   const p = find(arg), old = path.join(ROOT, "backup", new Date().toISOString().slice(0, 19).replace(/[T:]/g, "-"));
   fs.mkdirSync(old, { recursive: true });
   copy(ROOT, old, (f, s) => s);
-  if (p.app) { // a finished build: just its page and script
-    for (const f of ["index.html", "app.js"]) fs.copyFileSync(path.join(DIR, p.id, f), path.join(ROOT, f));
+  if (p.app) { // a finished build: everything but its card in prototypes.html
+    for (const f of fs.readdirSync(path.join(DIR, p.id)).filter((f) => f !== "about.json")) fs.copyFileSync(path.join(DIR, p.id, f), path.join(ROOT, f));
     console.log(`The site is now "${p.name}". The old one is in ${path.relative(ROOT, old)}`);
     process.exit();
   }
