@@ -120,7 +120,7 @@ export const pages: Record<"about" | "resume" | "contact", Page> = {
     "Creativity and user experience come first in my work. I believe tech should be concise and purposeful, so if a feature gets in the way, I leave it out.",
   ] },
   resume: { title: "Résumé", text: [
-    "I'm studying computer science at Ohio University, with a 3.75 GPA, and I graduate in May 2029.",
+    "I'm studying computer science at Ohio University, and I graduate in May 2029.",
     "I've been programming for 3 years in C++, Java, JavaScript and ReactJS, and I work with AI agents to learn, experiment, build and deliver.",
   ], buttons: [{ label: "View PDF", link: "Nia-Subedi-Resume.pdf" }] },
   contact: { title: "Contact", text: ["See my code on GitHub, or email me at the address on my résumé."], buttons: [
