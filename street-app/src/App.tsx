@@ -190,7 +190,7 @@ function StreetPage({ route, before, onSimple, onFail }: { route: string; before
       </header>
 
       <div ref={host} className="street" {...quiet} tabIndex={0} role="application"
-        aria-label="Street. Walk with the left and right arrow keys, and press Enter to open the shop beside you. Every project is also in a list under Projects, just after the street." />
+        aria-label="Street. Walk with the left and right arrow keys, and press Enter to open the shop beside you. Every project is also in a list under Projects, just after the street. At the end of the street, a sign says: Road work ahead. More projects coming." />
       <WalkHint ref={hint} gone={walked || open} onWalk={() => street.current?.toNext("right")} />
       <button ref={person} type="button" className="person" {...quiet} onClick={swap} aria-label={`You are walking as the ${who}. Switch to the ${other}`}>
         <span className="tip" aria-hidden="true">Switch</span>

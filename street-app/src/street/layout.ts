@@ -10,7 +10,7 @@ export const START = 175;
 const FIRST = [341, 661, 1003];
 const NEXT = 1730, STEP = 440;
 
-export interface Decor { kind: "lamp-flowers" | "lamp" | "pot"; x: number; flip?: boolean }
+export interface Decor { kind: "lamp-flowers" | "lamp" | "pot" | "road-work"; x: number; flip?: boolean }
 
 export const shopLeft = (i: number) => FIRST[i] ?? NEXT + (i - FIRST.length) * STEP;
 
@@ -26,5 +26,8 @@ export function plan(shops: number) {
     decor.push(i % 2 ? { kind: "lamp", x: x + 352 } : { kind: "lamp-flowers", x: x + 268, flip: true });
   }
   const last = shopLeft(Math.max(shops, 1) - 1) + 330;
-  return { decor, width: Math.max(1670, last + 420) };
+  // the street ends in road work: more projects are coming
+  const sign = Math.max(1420, last + 205);
+  decor.push({ kind: "road-work", x: sign });
+  return { decor, stop: sign - 66, width: sign + 276 };
 }

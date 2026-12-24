@@ -248,14 +248,16 @@ export class Street {
       this.color.addChild(view);
       const item = { view, mid: d.x + 80 };
       this.decor.push(item);
-      Promise.all([loadPicture(decorFiles[`../../art/decor/${d.kind}.png`]), lines("decor", d.kind)]).then(([t, l]) => {
+      Promise.all([loadPicture(decorFiles[`../../art/decor/${d.kind}.png`]), lines("decor", d.kind).catch(() => null)]).then(([t, l]) => {
         if (this.dead) return;
         const s = new Sprite(t);
         s.anchor.set(0.5, 1);
+        const sharp = d.kind === "road-work" ? 3 : 1; // drawn three times as big, so its words stay crisp
+        s.scale.set(1 / sharp);
         if (d.flip) s.scale.x = -1;
         view.addChild(s);
-        view.position.set(d.x + t.width / 2, GROUND + (d.kind === "pot" ? 9 : 12));
-        item.mid = view.x;
+        view.position.set(d.x + t.width / sharp / 2, GROUND + (d.kind === "pot" ? 9 : 12));
+        item.mid = d.kind === "road-work" ? d.x : view.x;
         if (!l) return;
         const o = new Sprite(l);
         o.anchor.set(0.5, 1);
@@ -292,7 +294,7 @@ export class Street {
       const p = this.world.toLocal({ x: e.clientX - this.host.getBoundingClientRect().left, y: e.clientY - this.host.getBoundingClientRect().top });
       const i = this.shops.findIndex((s) => p.x > s.left && p.x < s.left + s.width && p.y > GROUND - 360 && p.y < GROUND && s.view.alpha > 0.3);
       if (i >= 0) this.goTo(i);
-      else if (p.y > GROUND - 360) this.target = { x: clamp(p.x, EDGE, this.width - EDGE) };
+      else if (p.y > GROUND - 360) this.target = { x: clamp(p.x, EDGE, this.layout.stop) };
     });
   }
 
@@ -318,7 +320,7 @@ export class Street {
     this.speed += (Math.abs(dir) * slow - this.speed) * (1 - Math.exp(-dt * 10));
     if (!dir && this.speed < 0.01) this.speed = 0;
     if (dir) this.facing = dir;
-    const next = clamp(this.x + this.facing * this.speed * SPEED * dt, EDGE, this.width - EDGE);
+    const next = clamp(this.x + this.facing * this.speed * SPEED * dt, EDGE, this.layout.stop);
     const blocked = next === this.x && this.speed > 0;
     this.x = next;
     let thin = 1;
@@ -352,7 +354,7 @@ export class Street {
     const view = vw / scale;
 
     // camera: keeps her centered, except at the two ends
-    const want = view >= this.width ? (this.width - view) / 2 : clamp(this.x - view / 2, Math.min(0, (1670 - view) / 2), this.width - view);
+    const want = view >= this.width ? (this.width - view) / 2 : mix(clamp(this.x - view / 2, Math.min(0, (1670 - view) / 2), this.width - view), this.width - view, smooth(this.layout.stop - 220, this.layout.stop, this.x)); // at the end, small screens turn to the sign
     this.cam = this.cam === null || this.calm.matches ? want : mix(this.cam, want, 1 - Math.exp(-dt * 6));
     this.world.scale.set(scale);
     this.world.position.set(-this.cam * scale, groundY - GROUND * scale);
