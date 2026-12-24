@@ -10,7 +10,7 @@
  *           alt says what the picture shows, for people who can't see it: "The game's shop screen, with three outfits for sale".
  *   github, demo  links. Leave them out and the button says "coming soon". false means there is nothing to link to, so no button.
  */
-import pinupShot from "../art/projects/pinup.webp";
+import pinupDrag from "../art/projects/pinup-dragging.webp";
 import pinupBoard from "../art/projects/pinup-board.webp";
 import pinupCard from "../art/projects/pinup-card.webp";
 import onTrackShot from "../art/projects/on-track.webp";
@@ -183,8 +183,8 @@ export const projects: Project[] = [
     stack: ["JavaScript", "Chrome Extensions API", "HTML", "Tailwind CSS"],
     cover: pinupCard,
     images: [
-      { src: pinupShot, alt: "Pinterest open on a pin of a pink and purple app design, with the Pinup panel beside it. The Pinup board, called fitness app UI, holds two phone screens, a pastel color palette and a note: tasks, track steps, log workouts, minimalist UI." },
-      { src: pinupBoard, alt: "The same Pinup board seen whole on its cork background, staying in place beside a long Pinterest feed of app designs." },
+      { src: pinupDrag, alt: "A picture of a music app design being dragged from Pinterest onto an empty Pinup board called mp3 player app. The board has a dashed outline, showing the picture can be dropped there." },
+      { src: pinupBoard, alt: "A Pinup board called fitness app UI beside a long Pinterest feed of app designs. It holds two phone screens, a pastel color palette and a note: tasks, track steps, log workouts, minimalist UI." },
     ],
     github: "https://github.com/subedinia29/pinup",
     demo: false,
