@@ -59,6 +59,11 @@ export const projects: Project[] = [
     name: "How's My Water?",
     shop: "blue",
     summary: "A phone app that helps people in East Palestine, Ohio find and read official water test results.",
+    why: [
+      "I took this project on as a challenge. It was my first time building from someone else's idea and guidelines instead of my own imagination.",
+      "I was given a long document of legal and AI security requirements to meet, while staying true to the purpose: helping people with low vision or little tech experience learn about their water and environment from the EPA's results. Most of my work went into walking the thin line between useful and overwhelming. I had to state every source accurately and leave out what I wasn't legally allowed to say, and still keep the app useful and engaging.",
+      "I truly had to put myself in my audience's shoes. I enjoyed the challenge, and I built a fully working mobile app.",
+    ],
     questions: [
       { q: "What problem does it solve?", a: ["After the 2023 train derailment, the EPA published thousands of water tests in a file that's hard to read. This app turns 3,943 results, for 183 chemicals at 56 sampling points, into simple graphs and short tables."] },
       { q: "Who is it for?", a: ["Residents on their own phones, including older people and people with low vision. Everything works by tapping, the text can grow, and pages can be read aloud. People can save a creek or well and see when new tests arrive."] },
