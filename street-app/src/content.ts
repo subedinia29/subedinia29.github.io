@@ -94,11 +94,9 @@ export const projects: Project[] = [
     name: "How's My Water?",
     shop: "blue",
     summary: "A phone app that helps people in East Palestine, Ohio find and read official water test results.",
-    lead: 1,
     why: [
-      "I took this project on as a challenge. It was my first time building from someone else's idea and guidelines instead of my own imagination.",
-      "I was given a long document of legal and AI security requirements to meet, while staying true to the purpose: helping people with low vision or little tech experience learn about their water and environment from the EPA's results. Most of my work went into walking the thin line between useful and overwhelming. I had to state every source accurately and leave out what I wasn't legally allowed to say, and still keep the app useful and engaging.",
-      "I truly had to put myself in my audience's shoes. I enjoyed the challenge, and I built a fully working mobile app.",
+      "I designed this app around the people who need it: residents who want to know about their water, including people with low vision or little tech experience. It was my first time building from someone else's idea, with a long document of legal and AI security requirements to meet.",
+      "My task was a balancing act. The information had to be accurate and secure in how I presented it, and the app still had to be useful: something people would actually want to open, and could use.",
     ],
     questions: [
       { q: "What problem does it solve?", a: ["After the 2023 train derailment, the EPA published thousands of water tests in a file that's hard to read. This app turns 3,943 results, for 183 chemicals at 56 sampling points, into simple graphs and short tables."] },
@@ -111,9 +109,8 @@ export const projects: Project[] = [
     stages: {
       title: "How it changed",
       text: [
-        "The requirements document was long, so I started by pulling out the functions the app really needed. I'd learned that AI is very reliable at getting functions to work. The hard part is everything else: making the app efficient and purposeful.",
-        "As an experiment, I gave the AI every requirement at once and had it build the app in one shot. As I suspected, it was a mess. It was too long and full of jargon, and just opening it was exhausting. All the information was there, but I knew my audience wouldn't find anything useful in it.",
-        "So I researched what makes other apps feel welcoming, and guided the AI through every detail of each page. I kept everything that was required but made the extra detail optional to open, so each page stays simple. Where there were numbers, I used charts to make them easier to understand.",
+        "I'd learned that AI is reliable at getting functions to work. The hard part is making an app purposeful. To test that, I gave the AI every requirement at once. Everything was there, but it was long, full of jargon and exhausting to open. I knew my audience wouldn't find anything useful in it.",
+        "So I put myself in their shoes, studied apps that feel welcoming, and guided the AI through each page. Charts explain the numbers, and extra detail stays out of the way until you open it.",
       ],
       note: "The first two versions show made-up sample data.",
       steps: [
