@@ -15,6 +15,7 @@ import onTrackShot from "../art/projects/on-track.webp";
 import onTrackWeek from "../art/projects/on-track-week.webp";
 import waterShot from "../art/projects/hows-my-water.webp";
 import journeyWorld from "../art/projects/journey-world.webp";
+import journeyBattle from "../art/projects/journey-battle.webp";
 import journeyLesson from "../art/projects/journey-lesson.webp";
 import dressUpWorldShot from "../art/projects/dress-up-world.webp";
 
@@ -51,14 +52,15 @@ export const projects: Project[] = [
     ],
     questions: [
       { q: "What is Journey?", a: ["A study game that runs in the browser. You start with one little house in a huge field, and grow it into a village by answering questions. It has 1,454 questions in computer science, terminal commands, French and Japanese."] },
-      { q: "How does studying build a civilization?", a: ["Right answers win battles and catch creatures. The creatures become your workers: they clear land, chop wood and grow food. The more you study, the more your village can do."] },
-      { q: "How does it teach each subject differently?", a: ["Computer science and terminal commands start with multiple choice and climb to harder questions. Japanese starts with listening: you hear words and match them to a picture, and once you know them they become blocks for building sentences. When you don't know an answer, there's a lesson."], image: { src: journeyLesson, alt: "A Journey lesson on arrays. It explains how arrays are stored in memory, with a cheat sheet of what each operation costs, beside a list of other data structures lessons." } },
-      { q: "What changed after I played it?", a: ["The game logs every answer, so after 23 hours of my own play I could see what wasn't working. I changed how mastering a question works, cut down on repeats, and fixed a button that was easy to press by mistake."] },
+      { q: "How does studying build a civilization?", a: ["Right answers win battles and catch creatures. The creatures become your workers: they clear land, chop wood and grow food. The more you study, the more your village can do."], image: { src: journeyBattle, alt: "A battle in Journey. A leafy bunny called Cloverbun faces a water fairy called Dewbelle, and to attack you answer a multiple choice question about queues." } },
+      { q: "How does it teach each subject differently?", a: ["Building and testing it showed me that what helped me progress in programming was different from what helped in Japanese.", "In programming, I learned better when variations of the same topic came at me back to back, until I understood it thoroughly and could move on. So a question only counts as mastered once I've answered several different variations of it, and I can practice one topic at a time.", "For languages, I learned better and faster with a wide range of vocabulary coming at me. Progress meant I could still remember a word or phrase after 20 other questions about other topics. That's closer to how you pick up a language in the real world. So Japanese mixes its topics, and a word usually comes back only after 20 or more other questions."], image: { src: journeyLesson, alt: "A Journey lesson on arrays, on a page framed in wood. It explains how arrays are stored in memory, with a cheat sheet of what each operation costs, beside a list of other data structures lessons." } },
+      { q: "How do I track my progress?", a: ["I built a system around the game to track my own learning. Journey logs every answer I give, and a separate data page turns that log into charts.", "I can see how my accuracy in each topic changes from session to session and week to week, and which topics and levels I struggle with most."] },
+      { q: "What changed after I played it?", a: ["After 23 hours of my own play, the data showed me what wasn't working. I changed how mastering a question works, cut down on repeats, and fixed a button that was easy to press by mistake."] },
       { q: "How was it built?", a: ["I made the design decisions and directed Claude Code to build it."] },
     ],
     stack: ["JavaScript", "HTML5 Canvas", "Python", "Claude Code"],
     images: [
-      { src: journeyWorld, alt: "Journey's world in pixel art. A princess in a pink dress stands outside a pink house with a blue bow on its roof, in a wide field of tall grass." },
+      { src: journeyWorld, alt: "A small village in Journey, in pixel art. The princess stands on a dirt path in front of her pink house, with wooden houses, campfires, and fields of grain and herbs around her. The menu hangs on wooden signs." },
     ],
     github: false,
     demo: false,
