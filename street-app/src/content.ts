@@ -11,7 +11,13 @@
  *   github, demo  links. Leave them out and the button says "coming soon". false means there is nothing to link to, so no button.
  */
 import pinupShot from "../art/projects/pinup.webp";
+import pinupTrip from "../art/projects/pinup-trip.webp";
+import pinupGoals from "../art/projects/pinup-goals.webp";
+import pinupProduct from "../art/projects/pinup-product.webp";
 import onTrackShot from "../art/projects/on-track.webp";
+import onTrackAudit from "../art/projects/on-track-audit.webp";
+import onTrackDecoder from "../art/projects/on-track-decoder.webp";
+import onTrackPlan from "../art/projects/on-track-plan.webp";
 import onTrackWeek from "../art/projects/on-track-week.webp";
 import waterShot from "../art/projects/hows-my-water.webp";
 import journeyWorld from "../art/projects/journey-world.webp";
@@ -35,8 +41,8 @@ export interface Project {
   questions: { q: string; a: string[]; image?: Picture }[];
   stack: string[];
   images: Picture[];
-  /** How the project looked at each step, oldest first */
-  stages?: { title: string; text?: string[]; note?: string; steps: (Picture & { name: string })[] };
+  /** A row of small pictures under the questions, such as how the project looked at each step */
+  stages?: { title: string; text?: string[]; note?: string; columns?: 3; steps: (Picture & { name: string })[] };
   github?: string | false;
   demo?: string | false;
 }
@@ -127,6 +133,16 @@ export const projects: Project[] = [
     ],
     stack: ["JavaScript", "HTML", "CSS", "Python", "PDF.js", "Playwright", "GitHub Actions"],
     images: [{ src: onTrackShot, alt: "The Semester Board for a made-up computer science student. Classes sit in columns for Fall 2026, Spring 2027 and Fall 2027, with arrows from each class to the ones that need it first. A list beside them shows requirements still to place." }],
+    stages: {
+      title: "From degree audit to plan",
+      note: "All three show the same made-up student.",
+      columns: 3,
+      steps: [
+        { name: "1. The audit (DARS)", src: onTrackAudit, alt: "A degree audit in small typewriter text, in two columns, with codes such as NO, IP and SUB-REQT, lists of course numbers, and a record of classes taken." },
+        { name: "2. The decoder explains it", src: onTrackDecoder, alt: "The same audit in the DARS Decoder. A ring shows 24% of 120 hours earned, and four cards under What's left say what is still needed, such as 10 more computer science courses." },
+        { name: "3. The board plans it", src: onTrackPlan, alt: "The same audit on the Semester Board. The remaining classes are placed in semesters, with arrows from each class to the ones that need it first, and spots held for electives." },
+      ],
+    },
     github: "https://github.com/subedinia29/academic-planner",
     demo: "https://subedinia29.github.io/academic-planner/semester-board.html",
   },
@@ -137,7 +153,9 @@ export const projects: Project[] = [
     summary: "A Chrome extension that keeps a moodboard open beside any website.",
     why: [
       "I'm a visual person, and I love Pinterest. Whenever I start something, whether it's a vision board, a website, a product or a school project, I first gather ideas from things other people have made. For years that meant copying and pasting pictures into another tab or Freeform, then printing them.",
-      "Pinup cuts that work down. My ideas and my printing stay in one tab, in a panel beside the page I'm on, and I just drag and drop.",
+      "Pinup was also inspired by fighting Pinterest's endless scroll. I'd open the app with a fixed idea of what I wanted inspiration for. But saving was so easy, and my boards were off in a separate tab, so I would scroll and scroll and scroll, and lose focus on the project I came in with.",
+      "With Pinup, my board is a fixed space in a panel right beside the page. I drag in pictures, add text, and stay focused on my task. It's my improvement on Pinterest boards, made for productivity.",
+      "I can move pictures around freely, like in Freeform, so there's no dealing with Google Docs' complicated image formatting. When I'm done, I can print the board or download all the pictures at once.",
       "Unlike my other projects, this one has a single, simple goal: making someone's thinking clearer. It didn't need any distracting features, so a big part of my work was keeping it from being overwhelming.",
     ],
     questions: [
@@ -149,6 +167,15 @@ export const projects: Project[] = [
     ],
     stack: ["JavaScript", "Chrome Extensions API", "HTML", "Tailwind CSS"],
     images: [{ src: pinupShot, alt: "Pinup open beside a website of spring pictures. Its board, called tokyo trip, holds photos of cherry blossoms, Tokyo streets, a matcha drink and a pink suitcase, under the words tokyo in spring." }],
+    stages: {
+      title: "A few example boards",
+      columns: 3,
+      steps: [
+        { name: "Planning a trip", src: pinupTrip, alt: "A picture being dragged from a website called paris in spring onto a blue Pinup board called paris in april, which holds the Eiffel Tower, blossoms, a sunset and a suitcase." },
+        { name: "Goals for the year", src: pinupGoals, alt: "A handwritten style list of 2027 goals beside a green Pinup board called my 2027, which shows the same goals as pictures: Tokyo in spring, pilates, fresh flowers, matcha and a pink bathroom." },
+        { name: "Starting a product", src: pinupProduct, alt: "A yellow Pinup board for a matcha lip balm, with pictures, a color palette, a video shot list and packaging notes." },
+      ],
+    },
     github: "https://github.com/subedinia29/pinup",
     demo: false,
   },

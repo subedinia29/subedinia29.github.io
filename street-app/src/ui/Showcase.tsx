@@ -31,7 +31,7 @@ export function Showcase({ p }: { p: Project }) {
           <h3>{p.stages.title}</h3>
           {p.stages.text?.map((t) => <p key={t}>{t}</p>)}
           {p.stages.note && <p className="note">{p.stages.note}</p>}
-          <ol>
+          <ol className={p.stages.columns === 3 ? "three" : undefined}>
             {p.stages.steps.map((s) => (
               <li key={s.name}>
                 <strong>{s.name}</strong>
