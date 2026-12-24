@@ -12,6 +12,7 @@
  */
 import pinupShot from "../art/projects/pinup.webp";
 import onTrackShot from "../art/projects/on-track.webp";
+import onTrackWeek from "../art/projects/on-track-week.webp";
 import waterShot from "../art/projects/hows-my-water.webp";
 import journeyWorld from "../art/projects/journey-world.webp";
 import journeyLesson from "../art/projects/journey-lesson.webp";
@@ -37,21 +38,29 @@ export const title = "My CS Portfolio";
 /** The big greeting on the opening. The words under it are pages.about, below. */
 export const hello = "Hi, I'm Nia";
 
+/** In the same order as the résumé. */
 export const projects: Project[] = [
   {
-    id: "pinup",
-    name: "Pinup",
-    shop: "green",
-    summary: "A Chrome extension that keeps a moodboard open beside any website.",
-    questions: [
-      { q: "What can you do with it?", a: ["Drag pictures onto a board from any page or from your computer, add words, and arrange it all on A4 pages. When a board is ready you can print it, or download its pictures together."] },
-      { q: "Where are my boards kept?", a: ["In your own browser. Boards save by themselves, and there's no account and no server."] },
-      { q: "What was the trickiest bug?", a: ["New boards looked erased when the panel was reopened. Nothing was lost: Chrome opens the side panel at zero width for a moment, so Pinup was drawing the board at size zero. Now it refits the board whenever the panel changes size."] },
-      { q: "How was it built?", a: ["As a Chrome extension that opens in the browser's side panel."] },
+    id: "journey",
+    name: "Journey",
+    shop: "pink",
+    summary: "A study game where you build up your own land by answering questions.",
+    why: [
+      "I wanted long study sessions to be fun and engaging, and still teach me something. So I borrowed the idea of battling with study questions and added my own twist: you're building a civilization. Wanting to build more is what kept me studying for longer.",
+      "I experimented with different kinds of learning, from languages to programming, and mostly vocabulary. Through experimenting and practice, I developed learning algorithms for specific subjects.",
     ],
-    stack: ["JavaScript", "Chrome Extensions API", "HTML", "Tailwind CSS"],
-    images: [{ src: pinupShot, alt: "Pinup open beside a website of spring pictures. Its board, called tokyo trip, holds photos of cherry blossoms, Tokyo streets, a matcha drink and a pink suitcase, under the words tokyo in spring." }],
-    github: "https://github.com/subedinia29/pinup",
+    questions: [
+      { q: "What is Journey?", a: ["A study game that runs in the browser. You start with one little house in a huge field, and grow it into a village by answering questions. It has 1,454 questions in computer science, terminal commands, French and Japanese."] },
+      { q: "How does studying build a civilization?", a: ["Right answers win battles and catch creatures. The creatures become your workers: they clear land, chop wood and grow food. The more you study, the more your village can do."] },
+      { q: "How does it teach each subject differently?", a: ["Computer science and terminal commands start with multiple choice and climb to harder questions. Japanese starts with listening: you hear words and match them to a picture, and once you know them they become blocks for building sentences. When you don't know an answer, there's a lesson."], image: { src: journeyLesson, alt: "A Journey lesson on arrays. It explains how arrays are stored in memory, with a cheat sheet of what each operation costs, beside a list of other data structures lessons." } },
+      { q: "What changed after I played it?", a: ["The game logs every answer, so after 23 hours of my own play I could see what wasn't working. I changed how mastering a question works, cut down on repeats, and fixed a button that was easy to press by mistake."] },
+      { q: "How was it built?", a: ["I made the design decisions and directed Claude Code to build it."] },
+    ],
+    stack: ["JavaScript", "HTML5 Canvas", "Python", "Claude Code"],
+    images: [
+      { src: journeyWorld, alt: "Journey's world in pixel art. A princess in a pink dress stands outside a pink house with a blue bow on its roof, in a wide field of tall grass." },
+    ],
+    github: false,
     demo: false,
   },
   {
@@ -80,12 +89,17 @@ export const projects: Project[] = [
     name: "On Track",
     shop: "butter",
     summary: "Turns an Ohio University degree audit into a semester-by-semester plan you can drag around.",
+    why: [
+      "On Track came from conversations with my non-technical peers. I actually enjoy reading rule books, so our school's degree audit always seemed efficient to me, even if it's wordy. But I heard many students talk about prerequisites they'd missed because the audit was hard to read, and some had to stay in school longer because of it.",
+      "I never had that problem, because I mapped out my classes visually in Freeform with their prerequisites in place. So I built an app that does the same for my peers, and made it interactive, so it catches mistakes my own map couldn't.",
+    ],
     questions: [
-      { q: "How does it work?", a: ["Import the PDF of your degree audit, called a DARS, and it builds a starter schedule from the classes you still need. Then you drag classes between semesters to make it your own. If a move breaks a prerequisite or clashes with another class, it tells you why."] },
+      { q: "How does it catch mistakes?", a: ["It won't let you move a class into a semester until its prerequisites are placed in an earlier one, and it tells you what's missing. It also lets you know when a class isn't usually offered in that semester."] },
+      { q: "How does it help you plan?", a: ["It suggests where your classes could go, and keeps a list of the requirements you haven't placed yet. If you haven't picked an elective, it holds a spot for it."] },
+      { q: "What would my week look like?", a: ["Once a semester's class times are posted, a weekly map shows when each class in your draft meets."], image: { src: onTrackWeek, alt: "The week view for a made-up student's Spring 2027 draft. A Monday to Friday grid shows EE 3613 on Monday, Wednesday and Friday afternoons and CS 3560 on Tuesday and Thursday mornings." } },
       { q: "Can I try it without a degree audit?", a: ["Yes. Open the live demo and press \"Try a sample student\"."] },
-      { q: "What if the audit itself is confusing?", a: ["A second page, the DARS Decoder, explains the same audit in plain English: what's done, what's left, and what to watch for. The audit is read in your own browser and never uploaded."] },
-      { q: "What was the tricky part?", a: ["Reading the audit. The PDF prints two columns side by side, so the planner has to rebuild every line before it can work out the requirements."] },
-      { q: "How was it built?", a: ["As a student project. It's not an official Ohio University website."] },
+      { q: "What was the tricky part?", a: ["Reading the audit. The PDF prints two columns side by side, so the planner has to rebuild every line before it can work out the requirements. It all happens in your own browser, and the audit is never uploaded."] },
+      { q: "How was it built?", a: ["I designed it and directed an AI coding agent to build it. It's a student project, not an official Ohio University website."] },
     ],
     stack: ["JavaScript", "HTML", "CSS", "Python", "PDF.js", "Playwright", "GitHub Actions"],
     images: [{ src: onTrackShot, alt: "The Semester Board for a made-up computer science student. Classes sit in columns for Fall 2026, Spring 2027 and Fall 2027, with arrows from each class to the ones that need it first. A list beside them shows requirements still to place." }],
@@ -93,26 +107,19 @@ export const projects: Project[] = [
     demo: "https://subedinia29.github.io/academic-planner/semester-board.html",
   },
   {
-    id: "journey",
-    name: "Journey",
-    shop: "pink",
-    summary: "A study game where you build up your own land by answering questions.",
-    why: [
-      "I wanted long study sessions to be fun and engaging, and still teach me something. So I borrowed the idea of battling with study questions and added my own twist: you're building a civilization. Wanting to build more is what kept me studying for longer.",
-      "I experimented with different kinds of learning, from languages to programming, and mostly vocabulary. Through experimenting and practice, I developed learning algorithms for specific subjects.",
-    ],
+    id: "pinup",
+    name: "Pinup",
+    shop: "green",
+    summary: "A Chrome extension that keeps a moodboard open beside any website.",
     questions: [
-      { q: "What is Journey?", a: ["A study game that runs in the browser. You start with one little house in a huge field, and grow it into a village by answering questions. It has 1,454 questions in computer science, terminal commands, French and Japanese."] },
-      { q: "How does studying build a civilization?", a: ["Right answers win battles and catch creatures. The creatures become your workers: they clear land, chop wood and grow food. The more you study, the more your village can do."] },
-      { q: "How does it teach each subject differently?", a: ["Computer science and terminal commands start with multiple choice and climb to harder questions. Japanese starts with listening: you hear words and match them to a picture, and once you know them they become blocks for building sentences. When you don't know an answer, there's a lesson."], image: { src: journeyLesson, alt: "A Journey lesson on arrays. It explains how arrays are stored in memory, with a cheat sheet of what each operation costs, beside a list of other data structures lessons." } },
-      { q: "What changed after I played it?", a: ["The game logs every answer, so after 23 hours of my own play I could see what wasn't working. I changed how mastering a question works, cut down on repeats, and fixed a button that was easy to press by mistake."] },
-      { q: "How was it built?", a: ["I made the design decisions and directed Claude Code to build it."] },
+      { q: "What can you do with it?", a: ["Drag pictures onto a board from any page or from your computer, add words, and arrange it all on A4 pages. When a board is ready you can print it, or download its pictures together."] },
+      { q: "Where are my boards kept?", a: ["In your own browser. Boards save by themselves, and there's no account and no server."] },
+      { q: "What was the trickiest bug?", a: ["New boards looked erased when the panel was reopened. Nothing was lost: Chrome opens the side panel at zero width for a moment, so Pinup was drawing the board at size zero. Now it refits the board whenever the panel changes size."] },
+      { q: "How was it built?", a: ["As a Chrome extension that opens in the browser's side panel."] },
     ],
-    stack: ["JavaScript", "HTML5 Canvas", "Python", "Claude Code"],
-    images: [
-      { src: journeyWorld, alt: "Journey's world in pixel art. A princess in a pink dress stands outside a pink house with a blue bow on its roof, in a wide field of tall grass." },
-    ],
-    github: false,
+    stack: ["JavaScript", "Chrome Extensions API", "HTML", "Tailwind CSS"],
+    images: [{ src: pinupShot, alt: "Pinup open beside a website of spring pictures. Its board, called tokyo trip, holds photos of cherry blossoms, Tokyo streets, a matcha drink and a pink suitcase, under the words tokyo in spring." }],
+    github: "https://github.com/subedinia29/pinup",
     demo: false,
   },
   {
