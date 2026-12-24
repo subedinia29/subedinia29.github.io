@@ -11,9 +11,8 @@
  *   github, demo  links. Leave them out and the button says "coming soon". false means there is nothing to link to, so no button.
  */
 import pinupShot from "../art/projects/pinup.webp";
-import pinupTrip from "../art/projects/pinup-trip.webp";
-import pinupGoals from "../art/projects/pinup-goals.webp";
-import pinupProduct from "../art/projects/pinup-product.webp";
+import pinupBoard from "../art/projects/pinup-board.webp";
+import pinupCard from "../art/projects/pinup-card.webp";
 import onTrackShot from "../art/projects/on-track.webp";
 import onTrackAudit from "../art/projects/on-track-audit.webp";
 import onTrackDecoder from "../art/projects/on-track-decoder.webp";
@@ -43,6 +42,8 @@ export interface Project {
   questions: { q: string; a: string[]; image?: Picture }[];
   stack: string[];
   images: Picture[];
+  /** The picture on its card in the Projects list, when the first one doesn't crop well */
+  cover?: string;
   /** A row of small pictures under the questions, such as how the project looked at each step */
   stages?: { title: string; text?: string[]; note?: string; columns?: 3; steps: (Picture & { name: string })[] };
   github?: string | false;
@@ -164,7 +165,7 @@ export const projects: Project[] = [
     name: "Pinup",
     shop: "green",
     summary: "See it, drag it, keep it. A visual board panel that stays open beside any website.",
-    lead: 2,
+    lead: 3,
     why: [
       "I'm a visual person, and I love Pinterest. Whenever I start something, whether it's a vision board, a website, a product or a school project, I first gather ideas from things other people have made. For years that meant copying and pasting pictures into another tab or Freeform, then printing them.",
       "Pinup was also inspired by fighting Pinterest's endless scroll. I'd open the app with a fixed idea of what I wanted inspiration for. But saving was so easy, and my boards were off in a separate tab, so I would scroll and scroll and scroll, and lose focus on the project I came in with.",
@@ -180,16 +181,11 @@ export const projects: Project[] = [
       { q: "How was it built?", a: ["As a Chrome extension that opens in the browser's side panel. I designed it and directed Claude Code to build it."] },
     ],
     stack: ["JavaScript", "Chrome Extensions API", "HTML", "Tailwind CSS"],
-    images: [{ src: pinupShot, alt: "Pinup open beside a website of spring pictures. Its board, called tokyo trip, holds photos of cherry blossoms, Tokyo streets, a matcha drink and a pink suitcase, under the words tokyo in spring." }],
-    stages: {
-      title: "A few example boards",
-      columns: 3,
-      steps: [
-        { name: "Planning a trip", src: pinupTrip, alt: "A picture being dragged from a website called paris in spring onto a blue Pinup board called paris in april, which holds the Eiffel Tower, blossoms, a sunset and a suitcase." },
-        { name: "Goals for the year", src: pinupGoals, alt: "A handwritten style list of 2027 goals beside a green Pinup board called my 2027, which shows the same goals as pictures: Tokyo in spring, pilates, fresh flowers, matcha and a pink bathroom." },
-        { name: "Starting a product", src: pinupProduct, alt: "A yellow Pinup board for a matcha lip balm, with pictures, a color palette, a video shot list and packaging notes." },
-      ],
-    },
+    cover: pinupCard,
+    images: [
+      { src: pinupShot, alt: "Pinterest open on a pin of a pink and purple app design, with the Pinup panel beside it. The Pinup board, called fitness app UI, holds two phone screens, a pastel color palette and a note: tasks, track steps, log workouts, minimalist UI." },
+      { src: pinupBoard, alt: "The same Pinup board seen whole on its cork background, staying in place beside a long Pinterest feed of app designs." },
+    ],
     github: "https://github.com/subedinia29/pinup",
     demo: false,
   },

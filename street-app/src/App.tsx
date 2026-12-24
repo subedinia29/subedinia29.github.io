@@ -233,7 +233,7 @@ function StreetPage({ route, before, onSimple, onFail }: { route: string; before
       {project && <Panel key={project.id} title={project.name} onClose={close} back={fromList ? { to: "#/projects", label: "All projects" } : undefined}><Showcase p={project} /></Panel>}
       {route === "projects" && (
         <Panel key="projects" title="Projects" onClose={close}>
-          <ul className="list">{projects.map((p) => <li key={p.id}><a href={"#/project/" + p.id}><img src={p.images[0].src} alt="" /><div><strong>{p.name}</strong><span>{p.summary}</span></div></a></li>)}</ul>
+          <ul className="list">{projects.map((p) => <li key={p.id}><a href={"#/project/" + p.id}><img src={p.cover ?? p.images[0].src} alt="" /><div><strong>{p.name}</strong><span>{p.summary}</span></div></a></li>)}</ul>
         </Panel>
       )}
     </div>
