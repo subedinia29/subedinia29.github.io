@@ -12,7 +12,7 @@ export function Panel({ title, onClose, children }: { title: string; onClose: ()
   }, []);
   return (
     <dialog ref={ref} className="panel" aria-labelledby="panel-title"
-      onCancel={(e) => { e.preventDefault(); onClose(); }}
+      onCancel={(e) => { if (e.target !== ref.current) return; e.preventDefault(); onClose(); }}
       onClick={(e) => { if (e.target === ref.current) onClose(); }}>
       <div className="panel-in">
         <button className="close" type="button" onClick={onClose} aria-label="Close"><Icon name="close" /></button>

@@ -122,7 +122,13 @@ html:has(dialog[open]) { overflow: hidden; }
 .stages strong { font-weight: 500; }
 .stages .three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .stages .three img { border-radius: 14px; border: 1.5px solid #f3c6d3; }
-.stages a { display: block; margin-top: 6px; }
+.stages .zoom { margin-top: 6px; }
+.zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.large { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 20px; border: 0; background: rgb(253 234 236 / .94); cursor: zoom-out; }
+.large[open] { display: grid; place-items: center; animation: show .2s; }
+.large::backdrop { background: none; }
+.large img { max-width: calc(100vw - 40px); max-height: calc(100dvh - 40px); border-radius: 14px; }
+.large .close { position: fixed; top: 16px; right: 16px; }
 .stages img { display: block; width: 100%; height: auto; }
 @media (max-width: 760px) { .stages ol, .stages .three { grid-template-columns: minmax(0, 340px); } }
 .stack, .list { margin: 0; padding: 0; list-style: none; }
@@ -179,4 +185,4 @@ h1:focus, h2:focus, h3:focus { outline: none; }
   .to-simple { right: 50%; translate: 50% 0; bottom: 6px; padding: 4px 12px; }
   .buttons { bottom: 46px; }
 }
-@media (prefers-reduced-motion: reduce) { .panel[open], .panel::backdrop { animation: none; } .bubble { transition: none; } .sparks svg, .met .hint > svg, .met .walk.new button:last-child { animation: none; } .hint, .questions summary .icon { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .panel[open], .panel::backdrop, .large[open] { animation: none; } .bubble { transition: none; } .sparks svg, .met .hint > svg, .met .walk.new button:last-child { animation: none; } .hint, .questions summary .icon { transition: none; } }
