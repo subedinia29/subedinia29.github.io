@@ -181,8 +181,8 @@ function StreetPage({ route, before, onSimple, onFail }: { route: string; before
       <section id="part-street" className={"first-screen" + (met ? " met" : "")} aria-label="The street">
       <a className="to-simple" href="#/simple" onClick={onSimple}>View as a simple page</a>
       <nav className="me" aria-label="Find me">
-        <a href={links.github} target="_blank" rel="noreferrer"><Icon name="github" />GitHub<span className="sr">, opens in a new tab</span></a>
-        <a href={links.gmail}><Icon name="gmail" />Gmail</a>
+        <a href={links.github} target="_blank" rel="noreferrer" aria-label="GitHub, opens in a new tab" title="GitHub"><Icon name="github" /></a>
+        <a href={links.gmail} aria-label="Email me" title="Email me"><Icon name="gmail" /></a>
       </nav>
       <header ref={head}>
         <h1 tabIndex={-1}>{hello}</h1>
