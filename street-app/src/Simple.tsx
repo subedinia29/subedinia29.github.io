@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { hello, pages, projects } from "./content";
 import { Rose } from "./ui/Icon";
+import { AboutMe } from "./ui/AboutMe";
 import { Words } from "./ui/Words";
 import { Showcase } from "./ui/Showcase";
 
@@ -43,11 +44,10 @@ export function Simple({ place, failed, onStreet }: { place: string; failed: boo
           ))}
         </section>
         {SECTIONS.slice(1).map(([id]) => {
-          const page = pages[id as keyof typeof pages];
           return (
             <section key={id} aria-labelledby={"s-" + id}>
-              <h2 id={"s-" + id} tabIndex={-1}>{page.title}</h2>
-              <Words id={id as keyof typeof pages} />
+              <h2 id={"s-" + id} tabIndex={-1}>{SECTIONS.find((s) => s[0] === id)![1]}</h2>
+              {id === "about" ? <AboutMe /> : <Words id={id as keyof typeof pages} />}
             </section>
           );
         })}

@@ -93,6 +93,10 @@ export class Street {
     if (this.dead) return this.app.destroy(true, { children: true });
     this.host.append(this.app.canvas);
     this.app.canvas.setAttribute("aria-hidden", "true");
+    // the space changes with the words above it, not only with the window
+    const fit = new ResizeObserver(() => this.app.queueResize());
+    fit.observe(this.host);
+    this.wakeUps.push(() => fit.disconnect());
     this.app.stage.addChild(this.skyline, this.world);
     this.drawSkyline();
     if (this.paint) {
@@ -337,12 +341,13 @@ export class Street {
     // when the buttons stay on screen, keep clear air between them and the paving
     band.bottom -= this.o.titleMode === "stay" ? clamp(vh * 0.065, 34, 64) : clamp(vh * 0.05, 18, 50);
     const homeScale = Math.min((band.bottom - band.top) / 410, Math.max(vw / 1670, 0.62));
-    const walkScale = clamp(Math.min((vh * 0.6) / 400, vw / 410), homeScale, 1.7);
+    const tall = Math.min(vh, innerHeight), above = vh - tall; // the opening can be taller than the window; walking uses its lower part
+    const walkScale = clamp(Math.min((tall * 0.6) / 400, vw / 410), homeScale, 1.7);
     const scale = mix(homeScale, walkScale, zoom);
     // on tall screens, lift the street off the bottom so it isn't left with empty space above
-    const homeSpare = Math.max(0, band.bottom - band.top - 430 * homeScale), walkSpare = Math.max(0, vh * 0.83 - 90 - 430 * walkScale);
+    const homeSpare = Math.max(0, band.bottom - band.top - 430 * homeScale), walkSpare = Math.max(0, tall * 0.83 - 90 - 430 * walkScale);
     // the buttons stay on screen while walking too, so the paving always ends above them
-    const walkGround = Math.min(vh * 0.83 - walkSpare * 0.4, band.bottom - 34 * walkScale);
+    const walkGround = Math.min(above + tall * 0.83 - walkSpare * 0.4, band.bottom - 34 * walkScale);
     const groundY = mix(band.bottom - 32 * homeScale - homeSpare * 0.45, walkGround, zoom);
     const view = vw / scale;
 

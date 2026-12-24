@@ -60,7 +60,7 @@ export const projects: Project[] = [
     id: "journey",
     name: "Journey",
     shop: "pink",
-    summary: "A study game where you build up your own land by answering questions.",
+    summary: "Study made fun! Grow a small village into a realistic civilization, one study question at a time.",
     why: [
       "I wanted long study sessions to be fun and engaging, and still teach me something. So I borrowed the idea of battling with study questions and added my own twist: you're building a civilization. Wanting to build more is what kept me studying for longer.",
       "I experimented with different kinds of learning, from languages to programming, and mostly vocabulary. Through experimenting and practice, I developed learning algorithms for specific subjects.",
@@ -93,7 +93,7 @@ export const projects: Project[] = [
     id: "hows-my-water",
     name: "How's My Water?",
     shop: "blue",
-    summary: "A phone app that helps people in East Palestine, Ohio find and read official water test results.",
+    summary: "What's in the water? Thousands of confusing EPA tests, turned into answers anyone can tap and read.",
     why: [
       "I designed this app around the people who need it: residents who want to know about their water, including people with low vision or little tech experience. It was my first time building from someone else's idea, with a long document of legal and AI security requirements to meet.",
       "My task was a balancing act. The information had to be accurate and secure in how I presented it, and the app still had to be useful: something people would actually want to open, and could use.",
@@ -131,7 +131,7 @@ export const projects: Project[] = [
     id: "on-track",
     name: "On Track",
     shop: "butter",
-    summary: "Turns an Ohio University degree audit into a semester-by-semester plan you can drag around.",
+    summary: "Your whole degree at a glance. It turns a long, complex audit into a visual plan you can drag around.",
     why: [
       "On Track came from conversations with my non-technical peers. I actually enjoy reading rule books, so our school's degree audit always seemed efficient to me, even if it's wordy. But I heard many students talk about prerequisites they'd missed because the audit was hard to read, and some had to stay in school longer because of it.",
       "I never had that problem, because I mapped out my classes visually in Freeform with their prerequisites in place. So I built an app that does the same for my peers, and made it interactive, so it catches mistakes my own map couldn't.",
@@ -163,7 +163,7 @@ export const projects: Project[] = [
     id: "pinup",
     name: "Pinup",
     shop: "green",
-    summary: "A Chrome extension that keeps a moodboard open beside any website.",
+    summary: "See it, drag it, keep it. A visual board panel that stays open beside any website.",
     lead: 2,
     why: [
       "I'm a visual person, and I love Pinterest. Whenever I start something, whether it's a vision board, a website, a product or a school project, I first gather ideas from things other people have made. For years that meant copying and pasting pictures into another tab or Freeform, then printing them.",
@@ -197,7 +197,7 @@ export const projects: Project[] = [
     id: "dress-up-world",
     name: "Dress Up World",
     shop: "purple",
-    summary: "A multiplayer dress-up game set in a pastel Paris town.",
+    summary: "Get dressed, step out and show off your look in a pastel, multiplayer Paris.",
     why: [
       "My interest in computers started with dress-up games when I was very young. So when I went all in on AI tools for the first time, to see their full capacity, I built the fantasy world I'd always wanted, from my favorite parts of the games I grew up with.",
       "The goal was creative expression. I've always loved customizing my avatar, but in games like The Sims 4, Animal Jam and Animal Crossing I was often sad that I couldn't really show it off: either there was no open world to roam with other players, or the characters weren't human. So I made a fashion street where players walk, talk and show off their looks together.",
@@ -218,16 +218,28 @@ export const projects: Project[] = [
 
 interface Page { title: string; text: string[]; /** Without a link a button says "coming soon". */ buttons?: { label: string; link?: string }[] }
 
-export const pages: Record<"about" | "resume" | "contact", Page> = {
-  about: { title: "About", text: [
-    "I'm a computer science student and a curious, analytical creative. I design and build simple, efficient tools around the people who use them.",
-    "Creativity and user experience come first in my work. I believe tech should be concise and purposeful, so if a feature gets in the way, I leave it out.",
-  ] },
+export const links = { github: "https://github.com/subedinia29", gmail: "mailto:subediananya25@gmail.com" };
+
+/** Under the greeting, over the street. */
+export const tagline = "I design and build simple, efficient tools around the people who use them.";
+
+/** Words between *stars* stand out. */
+export const about = {
+  intro: [
+    "I'm a *computer science student* at *Ohio University*, curious to learn and intrigued by technology. I like figuring out how things work, then building something of my own with what I learned.",
+    "*Creativity and user experience* come first in my work. I believe tech should be concise and purposeful, so if a feature gets in the way, I leave it out.",
+  ],
+  tech: ["C++", "Java", "JavaScript", "React.js"],
+  free: "In my free time, I make apps that cut down my everyday tasks, and I read nonfiction, especially history. I like seeing how people solved problems long before computers.",
+};
+
+export const pages: Record<"resume" | "contact", Page> = {
   resume: { title: "Résumé", text: [
     "I'm studying computer science at Ohio University, and I graduate in May 2029.",
     "I've been programming for 3 years in C++, Java, JavaScript and React.js, and I work with AI agents to learn, experiment, build and deliver.",
   ], buttons: [{ label: "View PDF", link: "Nia-Subedi-Resume.pdf" }] },
-  contact: { title: "Contact", text: ["See my code on GitHub, or email me at the address on my résumé."], buttons: [
-    { label: "GitHub", link: "https://github.com/subedinia29" },
+  contact: { title: "Contact", text: ["See my code on GitHub, or send me an email."], buttons: [
+    { label: "GitHub", link: links.github },
+    { label: "Gmail", link: links.gmail },
   ] },
 };

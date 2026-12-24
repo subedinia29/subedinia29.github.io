@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { hello, pages, projects, title } from "./content";
+import { hello, links, pages, projects, tagline, title } from "./content";
 import { Simple } from "./Simple";
+import { AboutMe } from "./ui/AboutMe";
 import { Showcase } from "./ui/Showcase";
 import { Street } from "./street/Street";
 import { Sparks } from "./ui/Sparks";
@@ -62,7 +63,7 @@ export function App() {
   const [failed, setFailed] = useState(false);
   const was = useRef(simple);
 
-  const name = projects.find((p) => "project/" + p.id === place)?.name ?? (place === "projects" ? "Projects" : pages[place as keyof typeof pages]?.title);
+  const name = projects.find((p) => "project/" + p.id === place)?.name ?? (place === "projects" ? "Projects" : place === "about" ? "About" : pages[place as keyof typeof pages]?.title);
   useEffect(() => { document.title = name ? `${name} | ${title}` : title; }, [name]);
   useEffect(() => {
     if (was.current === simple) return;
@@ -87,7 +88,7 @@ function StreetPage({ route, before, onSimple, onFail }: { route: string; before
   const pressed = useRef(0);
 
   useEffect(() => {
-    let was = -1;
+    let was = -1, left = false;
     const s = new Street(host.current!, {
       shops: projects.map((p) => p.shop),
       titleMode: mode,
@@ -99,6 +100,12 @@ function StreetPage({ route, before, onSimple, onFail }: { route: string; before
         page.current!.style.setProperty("--away", mode === "fade" ? away.toFixed(3) : "0");
         if (n !== was) setNear((was = n));
         if (away > 0.02) setWalked(true);
+        // the opening can be taller than the window: walking brings the street into view, and coming home brings the greeting back
+        if (away > 0.02 !== left) {
+          left = !left;
+          const over = head.current!.parentElement!.offsetHeight - innerHeight;
+          if (over > 0 && scrollY <= over) scrollTo({ top: left ? over : 0, behavior: calm ? "instant" : "smooth" });
+        }
         if (n >= 0) bubble.current!.style.transform = `translate(${at.x}px, ${at.y}px) translate(-50%, -100%)`;
         hint.current!.style.transform = `translate(${Math.max(12, p.x - 122)}px, ${p.y - 290 * p.scale}px) translateY(-100%)`;
         const b = person.current!.style;
@@ -114,9 +121,9 @@ function StreetPage({ route, before, onSimple, onFail }: { route: string; before
     }).catch((e) => { console.error(e); onFail(); });
     const near = new IntersectionObserver(([e]) => s.wake(e.isIntersecting), { rootMargin: "200px" });
     const here = new IntersectionObserver(([e]) => {
-      s.inView = e.intersectionRatio >= 0.5;
+      s.inView = e.intersectionRect.height >= 0.5 * Math.min(e.boundingClientRect.height, innerHeight);
       if (s.inView) setMet(true); else s.letGo();
-    }, { threshold: 0.5 });
+    }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] });
     near.observe(host.current!);
     here.observe(host.current!);
     return () => { near.disconnect(); here.disconnect(); s.stop(); };
@@ -142,7 +149,7 @@ function StreetPage({ route, before, onSimple, onFail }: { route: string; before
   const first = useRef(true);
   useEffect(() => {
     const soft = first.current || calm ? "instant" : "smooth";
-    if (first.current && project) document.getElementById("part-about")!.scrollIntoView({ behavior: "instant" });
+    if (first.current && project) document.getElementById("part-street")!.scrollIntoView({ behavior: "instant" });
     first.current = false;
     show(route, soft);
   }, [route]);
@@ -171,16 +178,20 @@ function StreetPage({ route, before, onSimple, onFail }: { route: string; before
   return (
     <div ref={page} className="page">
       <main>
-      <section id="part-about" className={"first-screen" + (met ? " met" : "")} aria-label="About me and the street">
+      <section id="part-street" className={"first-screen" + (met ? " met" : "")} aria-label="The street">
       <a className="to-simple" href="#/simple" onClick={onSimple}>View as a simple page</a>
+      <nav className="me" aria-label="Find me">
+        <a href={links.github} target="_blank" rel="noreferrer"><Icon name="github" />GitHub<span className="sr">, opens in a new tab</span></a>
+        <a href={links.gmail}><Icon name="gmail" />Gmail</a>
+      </nav>
       <header ref={head}>
         <h1 tabIndex={-1}>{hello}</h1>
-        <Words id="about" />
+        <p>{tagline}</p>
       </header>
 
       <div ref={host} className="street" {...quiet} tabIndex={0} role="application"
         aria-label="Street. Walk with the left and right arrow keys, and press Enter to open the shop beside you. Every project is also in a list under Projects, just after the street." />
-      <WalkHint ref={hint} gone={walked || open} />
+      <WalkHint ref={hint} gone={walked || open} onWalk={() => street.current?.toNext("right")} />
       <button ref={person} type="button" className="person" {...quiet} onClick={swap} aria-label={`You are walking as the ${who}. Switch to the ${other}`}>
         <span className="tip" aria-hidden="true">Switch</span>
       </button>
@@ -201,6 +212,11 @@ function StreetPage({ route, before, onSimple, onFail }: { route: string; before
         <button type="button" aria-label="Walk left" {...hold("left")}><Icon name="left" /></button>
         <button type="button" aria-label="Walk right" {...hold("right")}><Icon name="right" /></button>
       </div>
+      </section>
+
+      <section id="part-about" className="about-part" aria-labelledby="about-title">
+        <h2 id="about-title" tabIndex={-1}>About me</h2>
+        <AboutMe />
       </section>
 
       <div className="ends">

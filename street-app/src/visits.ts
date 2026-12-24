@@ -32,6 +32,6 @@ export function countVisits() {
   document.addEventListener("click", (e) => {
     const a = (e.target as Element).closest?.("a");
     if (!a || a.getAttribute("href")?.startsWith("#")) return;
-    count({ path: "opened " + a.href.replace(/^https?:\/\//, ""), title: a.textContent ?? "", event: true });
+    count({ path: "opened " + (a.protocol === "mailto:" ? "email" : a.href.replace(/^https?:\/\//, "")), title: a.textContent ?? "", event: true });
   });
 }
