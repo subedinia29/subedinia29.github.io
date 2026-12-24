@@ -101,7 +101,11 @@ export const projects: Project[] = [
     questions: [
       { q: "What problem does it solve?", a: ["After the 2023 train derailment, the EPA published thousands of water tests in a file that's hard to read. This app turns 3,943 results, for 183 chemicals at 56 sampling points, into simple graphs and short tables."] },
       { q: "Who is it for?", a: ["Residents on their own phones, including older people and people with low vision. Everything works by tapping, the text can grow, and pages can be read aloud. People can save a creek or well and see when new tests arrive."] },
-      { q: "How does it stay careful?", a: ["The app never says whether water is safe. Every answer shows its source and date, and questions about health or legal matters go to a page about who can help."] },
+      { q: "How did I put guardrails on the AI?", a: [
+        "The AI never writes an answer. Its only job is to match a question asked in everyday words to one from a tested list. The answer then comes straight from the EPA's records, with its source and date.",
+        "A safety gate runs before the AI sees anything. Questions about health, safety or legal matters, and attempts to trick the AI (\"ignore your rules\"), are stopped there and sent to a page about who can help. Red-team questions try to break the gate, and every one has to be refused before a change goes live.",
+        "The final app went further: people only tap, so the live version runs without any AI.",
+      ] },
       { q: "How was it built?", a: ["It's an IEEE Tech4Good project with the East Palestine Memorial Public Library."] },
     ],
     stack: ["JavaScript", "HTML", "CSS", "Python"],
