@@ -20,14 +20,15 @@ const NAV: { to: string; label: string; icon: IconName }[] = [
 const readRoute = () => decodeURIComponent(location.hash.replace(/^#\/?/, ""));
 const go = (to: string) => { location.hash = "#/" + to; };
 
+/** Where the address points, and where it pointed just before. */
 function useRoute() {
-  const [route, set] = useState(readRoute);
+  const [at, set] = useState(() => ({ route: readRoute(), before: "" }));
   useEffect(() => {
-    const f = () => set(readRoute());
+    const f = () => set((was) => ({ route: readRoute(), before: was.route }));
     addEventListener("hashchange", f);
     return () => removeEventListener("hashchange", f);
   }, []);
-  return route;
+  return at;
 }
 
 /** Remembers which version someone picked. Private windows may refuse, and that's fine. */
@@ -55,7 +56,7 @@ function useCalm() {
 
 /** The street, or the same content as a normal page at #/simple. */
 export function App() {
-  const route = useRoute();
+  const { route, before } = useRoute();
   const simple = route === "simple" || route.startsWith("simple/");
   const place = simple ? route.slice(7) : route;
   const [failed, setFailed] = useState(false);
@@ -70,10 +71,10 @@ export function App() {
   }, [simple, place]);
 
   if (simple) return <Simple place={place} failed={failed} onStreet={() => picked.set("street")} />;
-  return <StreetPage route={route} onSimple={() => picked.set("simple")} onFail={() => { setFailed(true); location.replace("#/simple" + (readRoute() && "/" + readRoute())); }} />;
+  return <StreetPage route={route} before={before} onSimple={() => picked.set("simple")} onFail={() => { setFailed(true); location.replace("#/simple" + (readRoute() && "/" + readRoute())); }} />;
 }
 
-function StreetPage({ route, onSimple, onFail }: { route: string; onSimple: () => void; onFail: () => void }) {
+function StreetPage({ route, before, onSimple, onFail }: { route: string; before: string; onSimple: () => void; onFail: () => void }) {
   const calm = useCalm();
   const mode = calm ? "stay" : MODE; // with reduced motion the street doesn't zoom
   const host = useRef<HTMLDivElement>(null), street = useRef<Street>(null);
@@ -126,7 +127,10 @@ function StreetPage({ route, onSimple, onFail }: { route: string; onSimple: () =
   useEffect(() => { if (street.current) { street.current.paused = open; street.current.letGo(); } }, [open]);
   const at = project ? projects.indexOf(project) : -1;
   useEffect(() => { if (at >= 0) street.current?.opened(at); }, [at]);
-  const close = useCallback(() => go(""), []);
+  // a project opened from the Projects list closes back to that list, on the project they came from
+  const fromList = Boolean(project) && before === "projects";
+  const close = useCallback(() => go(fromList ? "projects" : ""), [fromList]);
+  useEffect(() => { if (route === "projects" && before.startsWith("project/")) document.querySelector<HTMLElement>(`.list a[href="#/${before}"]`)?.focus(); }, [route, before]);
 
   // the page's own parts: scroll to one and move the reading place there too
   const show = useCallback((id: string, behavior: ScrollBehavior) => {
@@ -210,10 +214,10 @@ function StreetPage({ route, onSimple, onFail }: { route: string; onSimple: () =
       </div>
       </main>
 
-      {project && <Panel key={project.id} title={project.name} onClose={close}><Showcase p={project} /></Panel>}
+      {project && <Panel key={project.id} title={project.name} onClose={close} back={fromList ? { to: "#/projects", label: "All projects" } : undefined}><Showcase p={project} /></Panel>}
       {route === "projects" && (
         <Panel key="projects" title="Projects" onClose={close}>
-          <ul className="list">{projects.map((p) => <li key={p.id}><a href={"#/project/" + p.id}><strong>{p.name}</strong><span>{p.summary}</span></a></li>)}</ul>
+          <ul className="list">{projects.map((p) => <li key={p.id}><a href={"#/project/" + p.id}><img src={p.images[0].src} alt="" /><div><strong>{p.name}</strong><span>{p.summary}</span></div></a></li>)}</ul>
         </Panel>
       )}
     </div>
