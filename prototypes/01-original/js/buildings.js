@@ -29,8 +29,8 @@ window.PORTFOLIO = {
       image: "../../assets/projects/journey.jpg",
       imageAlt: "The princess standing outside her pink house in a field of tall grass",
       about: [
-        "A study game I made for myself. You play a princess in a huge field of tall grass, and you catch wild Pokémon by answering questions.",
-        "The Pokémon you catch help you clear land, grow food and build a village. The questions cover French, Japanese, computer science and the Mac terminal, and there's a short lesson whenever you don't know an answer.",
+        "A study game I made for myself. You play a princess in a huge field of tall grass, and you win battles by answering questions.",
+        "Winning helps you clear land, grow food and build a village. The questions cover French, Japanese, computer science and the Mac terminal, and there's a short lesson whenever you don't know an answer.",
       ],
       door: 327, area: [162, 370], plates: [[262, 304, 89, 13, "#d4af5a", "#675834", "#4a3320"]] },
     { slug: "no-3", sign: "Nº 3", title: "No. 3", wall: "#f6c5d6",

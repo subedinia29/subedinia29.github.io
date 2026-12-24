@@ -14,7 +14,7 @@ export function Showcase({ p, sub: Sub = "h3" }: { p: Project; sub?: "h3" | "h4"
         {p.description.map((d) => <p key={d}>{d}</p>)}
         <Sub>Built with</Sub>
         <ul className="stack">{p.stack.map((s) => <li key={s}>{s}</li>)}</ul>
-        <div className="links">{link(p.github, "GitHub")}{p.demo !== false && link(p.demo, "Live demo")}</div>
+        <div className="links">{p.github !== false && link(p.github, "GitHub")}{p.demo !== false && link(p.demo, "Live demo")}</div>
       </div>
     </div>
   );
