@@ -121,7 +121,7 @@ export const pages: Record<"about" | "resume" | "contact", Page> = {
   ] },
   resume: { title: "Résumé", text: [
     "I'm studying computer science at Ohio University, and I graduate in May 2029.",
-    "I've been programming for 3 years in C++, Java, JavaScript and ReactJS, and I work with AI agents to learn, experiment, build and deliver.",
+    "I've been programming for 3 years in C++, Java, JavaScript and React.js, and I work with AI agents to learn, experiment, build and deliver.",
   ], buttons: [{ label: "View PDF", link: "Nia-Subedi-Resume.pdf" }] },
   contact: { title: "Contact", text: ["See my code on GitHub, or email me at the address on my résumé."], buttons: [
     { label: "GitHub", link: "https://github.com/subedinia29" },
