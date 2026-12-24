@@ -38,6 +38,8 @@ export interface Project {
   shop: string;
   summary: string;
   why?: string[];
+  /** How many of those paragraphs sit beside the main picture; the rest follow the row of small pictures. All of them if left out. */
+  lead?: number;
   questions: { q: string; a: string[]; image?: Picture }[];
   stack: string[];
   images: Picture[];
@@ -65,9 +67,9 @@ export const projects: Project[] = [
     ],
     questions: [
       { q: "What is Journey?", a: ["A study game that runs in the browser. You start with one little house in a huge field, and grow it into a village by answering questions. It has 1,454 questions in computer science, terminal commands, French and Japanese."] },
-      { q: "How does studying build a civilization?", a: ["Right answers win battles and catch creatures. The creatures become your workers: they clear land, chop wood and grow food. The more you study, the more your village can do."], image: { src: journeyBattle, alt: "A battle in Journey. A leafy bunny called Cloverbun faces a water fairy called Dewbelle, and to attack you answer a multiple choice question about queues." } },
-      { q: "How does it teach each subject differently?", a: ["Building and testing it showed me that what helped me progress in programming was different from what helped in Japanese.", "In programming, I learned better when variations of the same topic came at me back to back, until I understood it thoroughly and could move on. So a question only counts as mastered once I've answered several different variations of it, and I can practice one topic at a time.", "For languages, I learned better and faster with a wide range of vocabulary coming at me. Progress meant I could still remember a word or phrase after 20 other questions about other topics. That's closer to how you pick up a language in the real world. So Japanese mixes its topics, and a word usually comes back only after 20 or more other questions."], image: { src: journeyLesson, alt: "A Journey lesson on arrays, on a page framed in wood. It explains how arrays are stored in memory, with a cheat sheet of what each operation costs, beside a list of other data structures lessons." } },
-      { q: "How do I track my progress?", a: ["I built a system around the game to track my own learning. Journey logs every answer I give, and a separate data page turns that log into charts.", "I can see how my accuracy in each topic changes from session to session and week to week, and which topics and levels I struggle with most."], image: { src: journeyData, alt: "A line chart from my data page called Topics over the week. It shows my accuracy in three Japanese topics, vocabulary, phrases and in context, over five study sessions on November 14 and 15. Every point is above 80%." } },
+      { q: "How does studying build a civilization?", a: ["Right answers win battles and catch creatures. The creatures become your workers: they clear land, chop wood and grow food. The more you study, the more your village can do."] },
+      { q: "How does it teach each subject differently?", a: ["Building and testing it showed me that what helped me progress in programming was different from what helped in Japanese.", "In programming, I learned better when variations of the same topic came at me back to back, until I understood it thoroughly and could move on. So a question only counts as mastered once I've answered several different variations of it, and I can practice one topic at a time.", "For languages, I learned better and faster with a wide range of vocabulary coming at me. Progress meant I could still remember a word or phrase after 20 other questions about other topics. That's closer to how you pick up a language in the real world. So Japanese mixes its topics, and a word usually comes back only after 20 or more other questions."] },
+      { q: "How do I track my progress?", a: ["I built a system around the game to track my own learning. Journey logs every answer I give, and a separate data page turns that log into charts.", "I can see how my accuracy in each topic changes from session to session and week to week, and which topics and levels I struggle with most."] },
       { q: "What changed after I played it?", a: ["After 23 hours of my own play, the data showed me what wasn't working. I changed how mastering a question works, cut down on repeats, and fixed a button that was easy to press by mistake."] },
       { q: "How was it built?", a: ["I made the design decisions and directed Claude Code to build it."] },
     ],
@@ -75,6 +77,15 @@ export const projects: Project[] = [
     images: [
       { src: journeyWorld, alt: "A small village in Journey, in pixel art. The princess stands on a dirt path in front of her pink house, with wooden houses, campfires, and fields of grain and herbs around her. The menu hangs on wooden signs." },
     ],
+    stages: {
+      title: "A look inside",
+      columns: 3,
+      steps: [
+        { name: "Battle by answering", src: journeyBattle, alt: "A battle in Journey. A leafy bunny called Cloverbun faces a water fairy called Dewbelle, and to attack you answer a multiple choice question about queues." },
+        { name: "Read a lesson", src: journeyLesson, alt: "A Journey lesson on arrays, on a page framed in wood. It explains how arrays are stored in memory, with a cheat sheet of what each operation costs, beside a list of other data structures lessons." },
+        { name: "Track my progress", src: journeyData, alt: "A line chart from my data page called Topics over the week. It shows my accuracy in three Japanese topics, vocabulary, phrases and in context, over five study sessions on November 14 and 15. Every point is above 80%." },
+      ],
+    },
     github: false,
     demo: false,
   },
@@ -83,6 +94,7 @@ export const projects: Project[] = [
     name: "How's My Water?",
     shop: "blue",
     summary: "A phone app that helps people in East Palestine, Ohio find and read official water test results.",
+    lead: 1,
     why: [
       "I took this project on as a challenge. It was my first time building from someone else's idea and guidelines instead of my own imagination.",
       "I was given a long document of legal and AI security requirements to meet, while staying true to the purpose: helping people with low vision or little tech experience learn about their water and environment from the EPA's results. Most of my work went into walking the thin line between useful and overwhelming. I had to state every source accurately and leave out what I wasn't legally allowed to say, and still keep the app useful and engaging.",
@@ -151,6 +163,7 @@ export const projects: Project[] = [
     name: "Pinup",
     shop: "green",
     summary: "A Chrome extension that keeps a moodboard open beside any website.",
+    lead: 2,
     why: [
       "I'm a visual person, and I love Pinterest. Whenever I start something, whether it's a vision board, a website, a product or a school project, I first gather ideas from things other people have made. For years that meant copying and pasting pictures into another tab or Freeform, then printing them.",
       "Pinup was also inspired by fighting Pinterest's endless scroll. I'd open the app with a fixed idea of what I wanted inspiration for. But saving was so easy, and my boards were off in a separate tab, so I would scroll and scroll and scroll, and lose focus on the project I came in with.",
