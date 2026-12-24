@@ -226,7 +226,7 @@ export const about = {
     "*Creativity and user experience* come first in my work. I like making thoughtful applications, where every feature is there because it helps someone. Tech should be concise and purposeful, so if something gets in the way, I leave it out.",
   ],
   tech: ["C++", "Java", "JavaScript", "React.js"],
-  free: "In my free time, I make apps that cut down my everyday tasks, and I read nonfiction. In history books, I like seeing how people solved problems long before computers. In science, I'm drawn to DNA and evolution.",
+  free: "In my free time, I make apps that cut down my everyday tasks, and I read nonfiction. In history books, I like seeing how people solved problems long before computers. In science, I'm drawn to DNA and evolution. I also like to keep up with what's new, from AI developments and design trends to trending products, fashion, art and world news.",
 };
 
 export const pages: Record<"resume" | "contact", Page> = {
