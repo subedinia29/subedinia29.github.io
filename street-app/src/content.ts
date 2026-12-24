@@ -16,6 +16,10 @@ import onTrackWeek from "../art/projects/on-track-week.webp";
 import waterShot from "../art/projects/hows-my-water.webp";
 import journeyWorld from "../art/projects/journey-world.webp";
 import journeyBattle from "../art/projects/journey-battle.webp";
+import waterStage1 from "../art/projects/water-stage-1.webp";
+import waterStage2 from "../art/projects/water-stage-2.webp";
+import waterStage3 from "../art/projects/water-stage-3.webp";
+import waterStage4 from "../art/projects/water-stage-4.webp";
 import journeyData from "../art/projects/journey-data.webp";
 import journeyLesson from "../art/projects/journey-lesson.webp";
 import dressUpWorldShot from "../art/projects/dress-up-world.webp";
@@ -31,6 +35,8 @@ export interface Project {
   questions: { q: string; a: string[]; image?: Picture }[];
   stack: string[];
   images: Picture[];
+  /** How the project looked at each step, oldest first */
+  stages?: { title: string; text?: string[]; note?: string; steps: (Picture & { name: string })[] };
   github?: string | false;
   demo?: string | false;
 }
@@ -84,6 +90,21 @@ export const projects: Project[] = [
     ],
     stack: ["JavaScript", "HTML", "CSS", "Python"],
     images: [{ src: waterShot, alt: "Two phone screens from How's My Water? The first lists the main chemicals to tap, such as vinyl chloride and butyl acrylate. The second is a graph of vinyl chloride over time: 66 tests from February 2023 to August 2025, found in 6." }],
+    stages: {
+      title: "How it changed",
+      text: [
+        "The requirements document was long, so I started by pulling out the functions the app really needed. I'd learned that AI is very reliable at getting functions to work. The hard part is everything else: making the app efficient and purposeful.",
+        "As an experiment, I gave the AI every requirement at once and had it build the app in one shot. As I suspected, it was a mess. It was too long and full of jargon, and just opening it was exhausting. All the information was there, but I knew my audience wouldn't find anything useful in it.",
+        "So I researched what makes other apps feel welcoming, and guided the AI through every detail of each page. I kept everything that was required but made the extra detail optional to open, so each page stays simple. Where there were numbers, I used charts to make them easier to understand.",
+      ],
+      note: "The first two versions show made-up sample data.",
+      steps: [
+        { name: "Grey prototype", src: waterStage1, alt: "Three phone screens of a plain black and white page. The opening is a paragraph of warnings, the main screen is a box to type a question, and the vinyl chloride answer is long blocks of text." },
+        { name: "First blue version", src: waterStage2, alt: "Three phone screens with blue bars and text size buttons. The opening lists what the kiosk can and cannot tell you, the main screen is a grid of topic buttons, and the vinyl chloride answer starts with three colored notes." },
+        { name: "Before condensing", src: waterStage3, alt: "Three phone screens in red and cream. The opening has two cardinals and one button, the main screen has a question box above a long list of topics, and the vinyl chloride answer is a list of result cards." },
+        { name: "Now", src: waterStage4, alt: "Three phone screens in red and white. The opening has one cardinal and one button, the main screen is a short list of the main chemicals, and the vinyl chloride answer is one graph over time." },
+      ],
+    },
     github: "https://github.com/subedinia29/hows-my-water",
     demo: "https://subedinia29.github.io/hows-my-water/",
   },

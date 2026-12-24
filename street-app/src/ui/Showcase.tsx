@@ -26,6 +26,21 @@ export function Showcase({ p }: { p: Project }) {
         </div>
         <div className="shots">{p.images.map((i) => <img key={i.src} src={i.src} alt={i.alt} loading="lazy" />)}</div>
       </div>
+      {p.stages && (
+        <section className="stages">
+          <h3>{p.stages.title}</h3>
+          {p.stages.text?.map((t) => <p key={t}>{t}</p>)}
+          {p.stages.note && <p className="note">{p.stages.note}</p>}
+          <ol>
+            {p.stages.steps.map((s) => (
+              <li key={s.name}>
+                <strong>{s.name}</strong>
+                <a href={s.src} target="_blank" rel="noreferrer"><img src={s.src} alt={s.alt} loading="lazy" /><span className="sr">Open larger, in a new tab</span></a>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
     </>
   );
 }

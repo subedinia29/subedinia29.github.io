@@ -111,6 +111,15 @@ html:has(dialog[open]) { overflow: hidden; }
 .answer { padding: 0 40px 12px 2px; }
 .answer img { margin: 4px 0 8px; }
 @media (max-width: 760px) { .showcase { grid-template-columns: minmax(0, 1fr); } .shots { position: static; order: -1; } .answer { padding-right: 0; } }
+.stages { margin-top: 34px; }
+.stages h3 { margin: 0; color: var(--wine); font-size: 1.3125rem; font-weight: 500; }
+.stages p { max-width: 46em; margin: 10px 0 0; }
+.stages .note { margin-top: 20px; font-style: italic; }
+.stages ol { display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); gap: 24px 44px; margin: 14px 0 0; padding: 0; list-style: none; }
+.stages strong { font-weight: 500; }
+.stages a { display: block; margin-top: 6px; }
+.stages img { display: block; width: 100%; height: auto; }
+@media (max-width: 760px) { .stages ol { grid-template-columns: minmax(0, 340px); } }
 .stack, .list { margin: 0; padding: 0; list-style: none; }
 .stack { display: flex; flex-wrap: wrap; gap: 8px; }
 .stack li { padding: 2px 14px; border: 1.5px solid #f0b9ca; border-radius: 99px; }
