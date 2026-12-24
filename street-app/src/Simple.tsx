@@ -38,7 +38,7 @@ export function Simple({ place, failed, onStreet }: { place: string; failed: boo
                 <img src={shopFiles[`../art/shops/${p.shop}.png`]} alt="" />
                 <h3 id={"s-project/" + p.id} tabIndex={-1}>{p.name}</h3>
               </div>
-              <Showcase p={p} sub="h4" />
+              <Showcase p={p} />
             </article>
           ))}
         </section>

@@ -3,7 +3,10 @@
  * To add a project, add one more entry: the street grows by itself.
  *
  *   shop    which building: a file name in art/shops (green, pink, purple, blue, butter)
- *   images  screenshots: { src, alt }. Import them at the top, or use a web address.
+ *   summary    one line, for the list of projects
+ *   why        what people read first: your thinking, in your words. Without it the summary shows there.
+ *   questions  what opens when pressed: { q, a, image }. The image is optional. The last question gets the stack under it.
+ *   images  screenshots beside the questions: { src, alt }. Import them at the top, or use a web address.
  *           alt says what the picture shows, for people who can't see it: "The game's shop screen, with three outfits for sale".
  *   github, demo  links. Leave them out and the button says "coming soon". false means there is nothing to link to, so no button.
  */
@@ -14,14 +17,17 @@ import journeyWorld from "../art/projects/journey-world.webp";
 import journeyLesson from "../art/projects/journey-lesson.webp";
 import dressUpWorldShot from "../art/projects/dress-up-world.webp";
 
+export interface Picture { src: string; alt: string }
+
 export interface Project {
   id: string;
   name: string;
   shop: string;
   summary: string;
-  description: string[];
+  why?: string[];
+  questions: { q: string; a: string[]; image?: Picture }[];
   stack: string[];
-  images: { src: string; alt: string }[];
+  images: Picture[];
   github?: string | false;
   demo?: string | false;
 }
@@ -37,10 +43,11 @@ export const projects: Project[] = [
     name: "Pinup",
     shop: "green",
     summary: "A Chrome extension that keeps a moodboard open beside any website.",
-    description: [
-      "Drag pictures onto a board from any page or from your computer, add words, and arrange it all on A4 pages. When a board is ready you can print it, or download its pictures together.",
-      "There's no account and no server. Boards save by themselves and stay in your own browser.",
-      "One tricky bug made new boards look erased when the panel was reopened. Nothing was lost: Chrome opens the side panel at zero width for a moment, so Pinup was drawing the board at size zero. Now it refits the board whenever the panel changes size.",
+    questions: [
+      { q: "What can you do with it?", a: ["Drag pictures onto a board from any page or from your computer, add words, and arrange it all on A4 pages. When a board is ready you can print it, or download its pictures together."] },
+      { q: "Where are my boards kept?", a: ["In your own browser. Boards save by themselves, and there's no account and no server."] },
+      { q: "What was the trickiest bug?", a: ["New boards looked erased when the panel was reopened. Nothing was lost: Chrome opens the side panel at zero width for a moment, so Pinup was drawing the board at size zero. Now it refits the board whenever the panel changes size."] },
+      { q: "How was it built?", a: ["As a Chrome extension that opens in the browser's side panel."] },
     ],
     stack: ["JavaScript", "Chrome Extensions API", "HTML", "Tailwind CSS"],
     images: [{ src: pinupShot, alt: "Pinup open beside a website of spring pictures. Its board, called tokyo trip, holds photos of cherry blossoms, Tokyo streets, a matcha drink and a pink suitcase, under the words tokyo in spring." }],
@@ -52,10 +59,11 @@ export const projects: Project[] = [
     name: "How's My Water?",
     shop: "blue",
     summary: "A phone app that helps people in East Palestine, Ohio find and read official water test results.",
-    description: [
-      "After the 2023 train derailment, the EPA published thousands of water tests in a file that's hard to read. This app turns 3,943 results, for 183 chemicals at 56 sampling points, into simple graphs and short tables. It's an IEEE Tech4Good project with the East Palestine Memorial Public Library.",
-      "It's made for residents on their own phones, including older people and people with low vision. Everything works by tapping, the text can grow, and pages can be read aloud. People can save a creek or well and see when new tests arrive.",
-      "The hard part was being careful. The app never says whether water is safe. Every answer shows its source and date, and questions about health or legal matters go to a page about who can help.",
+    questions: [
+      { q: "What problem does it solve?", a: ["After the 2023 train derailment, the EPA published thousands of water tests in a file that's hard to read. This app turns 3,943 results, for 183 chemicals at 56 sampling points, into simple graphs and short tables."] },
+      { q: "Who is it for?", a: ["Residents on their own phones, including older people and people with low vision. Everything works by tapping, the text can grow, and pages can be read aloud. People can save a creek or well and see when new tests arrive."] },
+      { q: "How does it stay careful?", a: ["The app never says whether water is safe. Every answer shows its source and date, and questions about health or legal matters go to a page about who can help."] },
+      { q: "How was it built?", a: ["It's an IEEE Tech4Good project with the East Palestine Memorial Public Library."] },
     ],
     stack: ["JavaScript", "HTML", "CSS", "Python"],
     images: [{ src: waterShot, alt: "Two phone screens from How's My Water? The first lists the main chemicals to tap, such as vinyl chloride and butyl acrylate. The second is a graph of vinyl chloride over time: 66 tests from February 2023 to August 2025, found in 6." }],
@@ -67,10 +75,12 @@ export const projects: Project[] = [
     name: "On Track",
     shop: "butter",
     summary: "Turns an Ohio University degree audit into a semester-by-semester plan you can drag around.",
-    description: [
-      "Import the PDF of your degree audit, called a DARS, and it builds a starter schedule from the classes you still need. Then you drag classes between semesters to make it your own. If a move breaks a prerequisite or clashes with another class, it tells you why. No degree audit? Open the live demo and press \"Try a sample student\".",
-      "A second page, the DARS Decoder, explains the same audit in plain English: what's done, what's left, and what to watch for. The audit is read in your own browser and never uploaded.",
-      "The tricky part was reading the audit. The PDF prints two columns side by side, so the planner has to rebuild every line before it can work out the requirements. It's a student project, not an official Ohio University website.",
+    questions: [
+      { q: "How does it work?", a: ["Import the PDF of your degree audit, called a DARS, and it builds a starter schedule from the classes you still need. Then you drag classes between semesters to make it your own. If a move breaks a prerequisite or clashes with another class, it tells you why."] },
+      { q: "Can I try it without a degree audit?", a: ["Yes. Open the live demo and press \"Try a sample student\"."] },
+      { q: "What if the audit itself is confusing?", a: ["A second page, the DARS Decoder, explains the same audit in plain English: what's done, what's left, and what to watch for. The audit is read in your own browser and never uploaded."] },
+      { q: "What was the tricky part?", a: ["Reading the audit. The PDF prints two columns side by side, so the planner has to rebuild every line before it can work out the requirements."] },
+      { q: "How was it built?", a: ["As a student project. It's not an official Ohio University website."] },
     ],
     stack: ["JavaScript", "HTML", "CSS", "Python", "PDF.js", "Playwright", "GitHub Actions"],
     images: [{ src: onTrackShot, alt: "The Semester Board for a made-up computer science student. Classes sit in columns for Fall 2026, Spring 2027 and Fall 2027, with arrows from each class to the ones that need it first. A list beside them shows requirements still to place." }],
@@ -82,15 +92,20 @@ export const projects: Project[] = [
     name: "Journey",
     shop: "pink",
     summary: "A study game where you build up your own land by answering questions.",
-    description: [
-      "You start with one little house in a huge field. Studying wins battles, and battles help you clear land, grow food and build a village. I made it to stay focused through longer study sessions.",
-      "It has 1,454 questions in four subjects: computer science, terminal commands, French and Japanese. Each one asks in its own way, from tracing an algorithm to matching Japanese audio with pictures, and there's a lesson for when you don't know an answer.",
-      "Playing it is how it got better. The game logs every answer, so after 23 hours of my own play I could see what wasn't working. I changed how mastering a question works, cut down on repeats, and fixed a button that was easy to press by mistake.",
+    why: [
+      "I wanted long study sessions to be fun and engaging, and still teach me something. So I borrowed the idea of battling with study questions and added my own twist: you're building a civilization. Wanting to build more is what kept me studying for longer.",
+      "I experimented with different kinds of learning, from languages to programming, and mostly vocabulary. Through experimenting and practice, I developed learning algorithms for specific subjects.",
+    ],
+    questions: [
+      { q: "What is Journey?", a: ["A study game that runs in the browser. You start with one little house in a huge field, and grow it into a village by answering questions. It has 1,454 questions in computer science, terminal commands, French and Japanese."] },
+      { q: "How does studying build a civilization?", a: ["Right answers win battles and catch creatures. The creatures become your workers: they clear land, chop wood and grow food. The more you study, the more your village can do."] },
+      { q: "How does it teach each subject differently?", a: ["Computer science and terminal commands start with multiple choice and climb to harder questions. Japanese starts with listening: you hear words and match them to a picture, and once you know them they become blocks for building sentences. When you don't know an answer, there's a lesson."], image: { src: journeyLesson, alt: "A Journey lesson on arrays. It explains how arrays are stored in memory, with a cheat sheet of what each operation costs, beside a list of other data structures lessons." } },
+      { q: "What changed after I played it?", a: ["The game logs every answer, so after 23 hours of my own play I could see what wasn't working. I changed how mastering a question works, cut down on repeats, and fixed a button that was easy to press by mistake."] },
+      { q: "How was it built?", a: ["I made the design decisions and directed Claude Code to build it."] },
     ],
     stack: ["JavaScript", "HTML5 Canvas", "Python", "Claude Code"],
     images: [
       { src: journeyWorld, alt: "Journey's world in pixel art. A princess in a pink dress stands outside a pink house with a blue bow on its roof, in a wide field of tall grass." },
-      { src: journeyLesson, alt: "A Journey lesson on arrays. It explains how arrays are stored in memory, with a cheat sheet of what each operation costs, beside a list of other data structures lessons." },
     ],
     github: false,
     demo: false,
@@ -100,10 +115,12 @@ export const projects: Project[] = [
     name: "Dress Up World",
     shop: "purple",
     summary: "A multiplayer dress-up game set in a pastel Paris town.",
-    description: [
-      "Design a doll, choose outfits, decorate and paint your own home, then walk through town and chat with other players.",
-      "Behind it is a server with a database, so accounts, outfits and homes are saved, and everyone in town sees each other move and talk live. A chat filter, reports and blocking help keep it friendly, and more than 90 automated tests check the server.",
-      "It's still growing. It runs on my computer for now, so the players in the picture are sample characters, and most of the shops haven't opened yet.",
+    questions: [
+      { q: "What can you do in it?", a: ["Design a doll, choose outfits, decorate and paint your own home, then walk through town and chat with other players."] },
+      { q: "How does multiplayer work?", a: ["Behind it is a server with a database, so accounts, outfits and homes are saved, and everyone in town sees each other move and talk live."] },
+      { q: "How does it stay friendly?", a: ["A chat filter, reports and blocking help keep it friendly, and more than 90 automated tests check the server."] },
+      { q: "Is it finished?", a: ["It's still growing. It runs on my computer for now, so the players in the picture are sample characters, and most of the shops haven't opened yet."] },
+      { q: "How was it built?", a: ["I directed Claude Code to build it, from the game itself to the server behind it."] },
     ],
     stack: ["JavaScript", "Node.js", "SQLite", "WebSocket", "Claude Code"],
     images: [{ src: dressUpWorldShot, alt: "Main Street in Dress Up World by day. Dolls in different outfits stand outside pastel Paris shops, with their names above them and a box for chatting below." }],

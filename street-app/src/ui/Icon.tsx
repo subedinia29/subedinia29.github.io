@@ -5,6 +5,7 @@ const shapes = {
   contact: <path d="M3 5.5h18v13H3zM3.5 6l8.5 7 8.5-7" />,
   left: <path d="M19 12H5M11 6l-6 6 6 6" />,
   right: <path d="M5 12h14M13 6l6 6-6 6" />,
+  plus: <path d="M12 5v14M5 12h14" />,
   close: <path d="m6 6 12 12M18 6 6 18" />,
 };
 export type IconName = keyof typeof shapes;

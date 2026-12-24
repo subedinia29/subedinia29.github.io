@@ -84,7 +84,8 @@ html:has(dialog[open]) { overflow: hidden; }
 .walk button:active { background: var(--pink); }
 @media (pointer: coarse), (max-width: 700px) { .walk { display: flex; } .hint .taps { display: inline; } .hint .keys { display: none; } }
 
-.panel { width: min(1080px, calc(100vw - 28px)); max-height: calc(100dvh - 40px); padding: 0; border: 1.5px solid var(--line); border-radius: 28px; background: #fffaf9; color: var(--wine-dark); overflow: auto; }
+/* held near the top, so opening a question grows it downward instead of moving what you pressed */
+.panel { width: min(1080px, calc(100vw - 28px)); margin-top: max(20px, 5dvh); max-height: calc(100dvh - 2 * max(20px, 5dvh)); padding: 0; border: 1.5px solid var(--line); border-radius: 28px; background: #fffaf9; color: var(--wine-dark); overflow: auto; }
 .panel[open] { animation: rise .28s ease-out; }
 .panel::backdrop { background: rgb(160 51 88 / .22); animation: show .28s; }
 @keyframes rise { from { opacity: 0; translate: 0 22px; } }
@@ -94,15 +95,27 @@ html:has(dialog[open]) { overflow: hidden; }
 .panel h3 { margin: 22px 0 8px; font: 500 1.25rem var(--sans); color: var(--wine); }
 .panel p { margin: 0 0 12px; max-width: 62ch; }
 .close { position: sticky; float: right; top: 18px; z-index: 1; display: grid; place-items: center; width: 46px; height: 46px; border: 1.5px solid var(--line); border-radius: 50%; background: var(--blush); color: var(--wine); cursor: pointer; }
-.showcase { display: grid; gap: clamp(20px, 3vw, 36px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
-.shots { display: grid; gap: 14px; align-content: start; }
-.shots img { width: 100%; border-radius: 16px; border: 1.5px solid #f3c6d3; }
-.no-shot { display: grid; place-items: center; aspect-ratio: 16 / 10; border: 1.5px dashed var(--line); border-radius: 16px; background: var(--blush); }
-.lead { font-size: 1.4375rem; }
+.why { max-width: 50rem; margin-bottom: 30px; font-size: clamp(1.25rem, 2.1vw, 1.5625rem); }
+.why p { max-width: none; margin: 0 0 .7em; text-wrap: pretty; }
+.showcase { display: grid; gap: clamp(24px, 4vw, 44px); grid-template-columns: 1.15fr 1fr; align-items: start; }
+.shots { position: sticky; top: 82px; display: grid; gap: 14px; }
+.shots img, .answer img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1.5px solid #f3c6d3; }
+.questions { border-top: 1.5px solid #f3c6d3; }
+.questions details { border-bottom: 1.5px solid #f3c6d3; }
+.questions summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 2px; color: var(--wine); font-size: 1.3125rem; font-weight: 500; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+.questions summary::-webkit-details-marker { display: none; }
+.questions summary:hover { color: var(--wine-dark); }
+.questions summary:hover .icon { background: var(--blush); }
+.questions summary .icon { width: 30px; height: 30px; padding: 3px; border-radius: 50%; stroke-width: 2; transition: rotate .2s; }
+.questions details[open] summary .icon { rotate: 45deg; }
+.answer { padding: 0 40px 12px 2px; }
+.answer img { margin: 4px 0 8px; }
+@media (max-width: 760px) { .showcase { grid-template-columns: minmax(0, 1fr); } .shots { position: static; order: -1; } .answer { padding-right: 0; } }
 .stack, .list { margin: 0; padding: 0; list-style: none; }
 .stack { display: flex; flex-wrap: wrap; gap: 8px; }
 .stack li { padding: 2px 14px; border: 1.5px solid #f0b9ca; border-radius: 99px; }
-.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
+.why .links { margin-top: 18px; }
 .soon { background: #f6dfe4; color: var(--wine-dark); cursor: default; }
 .list { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); }
 .list a { display: block; padding: 16px 20px; border: 1.5px solid #f0b9ca; border-radius: 18px; text-decoration: none; }
@@ -140,11 +153,16 @@ h1:focus, h2:focus, h3:focus { outline: none; }
 .skip { position: absolute; left: 12px; top: -80px; z-index: 9; padding: 10px 18px; border-radius: 99px; background: var(--wine); color: #fff; }
 .skip:focus { top: 12px; }
 
-@media print { .simple nav, .to-street, .skip { display: none; } .simple article { break-inside: avoid; } }
+@media print { .questions details::details-content { content-visibility: visible; height: auto; } .simple nav, .to-street, .skip { display: none; } .simple article { break-inside: avoid; } }
 
 @media (pointer: coarse), (max-width: 700px) {
   .to-simple { right: 50%; translate: 50% 0; bottom: 28px; white-space: nowrap; padding: 8px 6px; font-size: 1rem; }
   .buttons { bottom: 92px; padding-inline: 16px; }
   .buttons a { flex-direction: column; gap: 2px; flex: 1; max-width: 130px; min-width: 0; height: 66px; padding: 0; border-radius: 22px; font-size: 1.125rem; }
 }
-@media (prefers-reduced-motion: reduce) { .panel[open], .panel::backdrop { animation: none; } .bubble { transition: none; } .sparks svg, .met .hint > svg, .met .walk.new button:last-child { animation: none; } .hint { transition: none; } }
+/* too narrow for the simple-page link to sit beside the buttons: it goes under them */
+@media (min-width: 701px) and (max-width: 1080px) and (pointer: fine) {
+  .to-simple { right: 50%; translate: 50% 0; bottom: 6px; padding: 4px 12px; }
+  .buttons { bottom: 46px; }
+}
+@media (prefers-reduced-motion: reduce) { .panel[open], .panel::backdrop { animation: none; } .bubble { transition: none; } .sparks svg, .met .hint > svg, .met .walk.new button:last-child { animation: none; } .hint, .questions summary .icon { transition: none; } }
